@@ -4,7 +4,7 @@ Concept website for Ngwasheng Dental, 11 Mooi Street, Welkom Central.
 Built by onestweb for a pitch: every unconfirmed detail uses a sensible demo value and is
 marked `CONFIRM` in the code.
 
-Next.js 16 (App Router, static export) + Tailwind 4 + GSAP + Lenis + Three.js.
+Next.js 16 (App Router, static export) + Tailwind 4 + GSAP + Lenis.
 
 ```bash
 npm install
@@ -19,7 +19,7 @@ No backend, no CRM: the enquiry form and the assistant hand off to WhatsApp.
 
 ## Pages
 
-- `/` Home: hero (Three.js tooth-N with explaining labels), the practice, why patients choose
+- `/` Home: hero (full-bleed photo under a teal wash, after the Grace Dental reference), the practice, why patients choose
   us, care and services, meet the dentist, first visit (pinned sideways scroll), patient
   reviews (real Google rating and review), FAQ, location, booking band.
 - `/treatments`: general, preventive, restorative, cosmetic, additional, how treatment works,
@@ -41,8 +41,10 @@ No backend, no CRM: the enquiry form and the assistant hand off to WhatsApp.
 - Navbar: slim strip with the phone number and "open now", then a clean bar with a sage dot
   under the current link; hides on scroll down. Phone: full-screen teal overlay, links rise
   line by line.
-- Hero: Three.js extrusion of the tooth-N logo (porcelain material, sage bar), turning and
-  leaning toward the pointer while labels explain crown, enamel and root in turn.
+- Hero: after the "Grace Dental" reference from the inspos folder. Full-bleed photo of a
+  patient being talked through her care under a deep teal wash, headline bottom left with
+  the second line in sage, request button + phone pill, a floating card with the real Google
+  rating and review, and a row of four plain facts. Slow zoom-in and scroll drift (GSAP).
 - Sections: image-led, no icons. Practice: statement + staggered photo trio. Why: wide photo
   with reason cards overlapping it. Services: photo cards with sliding explanation panels.
   First visit: pinned sideways strip of photo cards. Photos open left to right like a page.
