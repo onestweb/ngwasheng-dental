@@ -7,155 +7,189 @@
      import Hero from "@/components/home/hero/Hero";
      <Hero />   first on the home page
 
-   Two references from supahero.io, mixed:
-     - Spectrum.Life: the name set as a giant wordmark across the full
-       width (here the tooth stands in for the N, as in the logo).
-     - Superpower: a centred headline with tilted photo cards floating
-       around it, each with a small caption under it.
+   After the client-approved "Casa Lunara" reference (supahero.io),
+   made Ngwasheng's own: on a deep teal stage, photos are seen through
+   windows cut in the shape of the logo's tooth (a big one in the
+   middle, two half-cropped at the sides, like arches in a row). The
+   promise sits large across the foot, with a soft italic line above.
 
-   The cards are the practice's promise in miniature: each one
-   "explains" a treatment (name and time) under its photo. They sit in
-   3D at different depths, drift with the pointer (deeper cards move
-   less) and spread apart as you scroll. On phones they line up as a
-   swipeable row under the buttons.
+   Autoloop, studied from Neutomni (details.so): one focal reel, and
+   everything else still. The middle tooth is the reel: a new photo
+   wipes in from the right every few seconds while each one pans
+   slowly sideways, and a corner caption names what it shows. The
+   side teeth change slowly, out of step. All movement is horizontal
+   (client's call): wipes, pans and a soft sideways sway. Two live
+   corners, Welkom time and the reel caption, make it feel alive without more
+   motion. Scrolling slides the side teeth out. Reduced motion: still
+   photos, no loop.
 
    Sections in this file:
      1. CONTENT
-     2. SECTION
+     2. WINDOW (one tooth-shaped window with its loop)
+     3. SECTION
    ================================================================== */
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Button from "@/components/buttons/Button";
-import { Mark } from "@/components/ui/brand/Logo";
+import { NTOOTH } from "@/components/ui/brand/Logo";
 import { gsap, revealUp, revealWords, SplitWords, useGsap } from "@/components/ui/motion/motion";
 import { SITE } from "@/components/ui/site";
 
 /* ==================================================================
    1. CONTENT
-   ------------------------------------------------------------------
-   Card positions are percentages of the hero (desktop). depth sets
-   how strongly a card follows the pointer and the scroll.
    ================================================================== */
+const KICKER = "Welkom's dentist who explains everything";
 const HEADING = "Every step, explained.";
-const SUB = "General dentistry at 11 Mooi Street, Welkom Central. You see what we see, hear every option and its cost, and ask anything before we start.";
-const CARDS = [
-  { src: "/photos/face-shield-exam-sm.jpg", alt: "A dentist examining a patient", label: "Check-ups", note: "30 minutes", x: 4, y: 8, w: 13, r: -9, depth: 1.2, pos: "50% 30%" },
-  { src: "/photos/braces-closeup-sm.jpg", alt: "A close look at a patient's teeth", label: "See what we see", note: "Shown on the X-ray", x: 16, y: 52, w: 10, r: 7, depth: 0.6, pos: "50% 40%" },
-  { src: "/photos/hygienist-explaining-sm.jpg", alt: "A patient listening as her treatment is explained", label: "Plain words", note: "Options and costs first", x: 2, y: 66, w: 12, r: -4, depth: 1.5, pos: "40% 40%" },
-  { src: "/photos/dentist-loupes-sm.jpg", alt: "A dentist working with magnifying loupes", label: "Fillings", note: "30 to 60 minutes", x: 82, y: 6, w: 13, r: 8, depth: 1.3, pos: "45% 40%" },
-  { src: "/photos/smile-photo-sm.jpg", alt: "A dentist photographing a smiling patient", label: "Children's care", note: "Calm first visits", x: 74, y: 46, w: 10, r: -8, depth: 0.7, pos: "50% 35%" },
-  { src: "/photos/microscope-treatment-sm.jpg", alt: "Treatment under a dental microscope", label: "Root canals", note: "Saves the tooth", x: 85, y: 64, w: 12, r: 5, depth: 1.6, pos: "50% 30%" },
-];
+const SUB = "General dentistry at 11 Mooi Street. What we found, your options and their costs, in plain words before anything is done.";
+const P = (src: string, alt: string, pos = "50% 40%", caption = "") => ({ src: `/photos/${src}`, alt, pos, caption });
+const WINDOWS = {
+  centre: [
+    P("hygienist-explaining.jpg", "A patient being talked through her treatment", "62% 40%", "Plain words"),
+    P("smile-photo.jpg", "A dentist photographing a patient's smile", "55% 35%", "See what we see"),
+    P("two-dentists-scan.jpg", "Two dentists explaining a scan", "50% 40%", "Your options, explained"),
+    P("dentist-patient-light.jpg", "A relaxed patient in the chair", "62% 40%", "Check-ups"),
+  ],
+  left: [
+    P("patient-chair-view-sm.jpg", "A patient in the dental chair", "60% 50%"),
+    P("face-shield-exam-sm.jpg", "A dentist examining a patient", "50% 30%"),
+    P("braces-closeup-sm.jpg", "A close look at a patient's teeth", "50% 40%"),
+  ],
+  right: [
+    P("dentist-loupes-sm.jpg", "A dentist working with magnifying loupes", "45% 40%"),
+    P("microscope-treatment-sm.jpg", "Treatment under a dental microscope", "50% 30%"),
+    P("surgery-room-team-sm.jpg", "The treatment room", "45% 50%"),
+  ],
+};
+type Photo = ReturnType<typeof P>;
+const EVERY = 4200; // ms each photo shows in the middle reel; the side teeth take longer
+
+/* Welkom time for the live corner, in the browser only (null until then) */
+function useWelkomTime() {
+  const [t, setT] = useState<string | null>(null);
+  useEffect(() => {
+    const f = new Intl.DateTimeFormat("en-ZA", { timeZone: "Africa/Johannesburg", hour: "2-digit", minute: "2-digit", hour12: false });
+    const tick = () => setT(f.format(new Date()));
+    const frame = requestAnimationFrame(tick);
+    const id = setInterval(tick, 20_000);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearInterval(id);
+    };
+  }, []);
+  return t;
+}
 
 /* ==================================================================
-   2. SECTION
+   2. WINDOW
+   ================================================================== */
+function ToothWindow({ id, photos, every, offset, priority = false, className = "", sizes, onChange }: { id: string; photos: Photo[]; every: number; offset: number; priority?: boolean; className?: string; sizes: string; onChange?: (i: number) => void }) {
+  const [{ on, prev }, setStep] = useState({ on: 0, prev: -1 });
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const next = () => setStep((s) => ({ on: (s.on + 1) % photos.length, prev: s.on }));
+    const start = setTimeout(() => {
+      next();
+      timer = setInterval(next, every);
+    }, every + offset);
+    return () => {
+      clearTimeout(start);
+      if (timer) clearInterval(timer);
+    };
+  }, [photos.length, every, offset]);
+  useEffect(() => onChange?.(on), [on, onChange]);
+
+  return (
+    <div data-window={id} className={`absolute aspect-[68/98] ${className}`}>
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <defs>
+          {/* the logo tooth (x 26-94, y 9-107) scaled to the window's own box */}
+          <clipPath id={`tw-${id}`} clipPathUnits="objectBoundingBox">
+            <path d={NTOOTH} transform="scale(0.0147059 0.0102041) translate(-26 -9)" />
+          </clipPath>
+        </defs>
+      </svg>
+      <div data-float className="absolute inset-0 overflow-hidden will-change-transform" style={{ clipPath: `url(#tw-${id})` }}>
+        {photos.map((p, i) => {
+          const isOn = i === on;
+          const isPrev = i === prev;
+          return (
+            <div key={p.src} className={`absolute inset-0 ${isOn ? `z-20 ${prev >= 0 ? "reel-in" : ""}` : isPrev ? "z-10" : "invisible"}`} aria-hidden={!isOn}>
+              <Image src={p.src} alt={isOn ? p.alt : ""} fill priority={priority && i === 0} sizes={sizes} className={`object-cover ${isOn || isPrev ? "hero-zoom" : ""}`} style={{ objectPosition: p.pos }} />
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ==================================================================
+   3. SECTION
    ================================================================== */
 export default function Hero() {
   const ref = useRef<HTMLElement | null>(null);
+  const [shown, setShown] = useState(0);
+  const time = useWelkomTime();
 
   useGsap(ref, (root) => {
-    const cards = gsap.utils.toArray<HTMLElement>("[data-card]", root);
-    const word = root.querySelector("[data-wordmark]");
-
-    // entrance: the wordmark rises in two blocks, then the copy, then the cards land
     const tl = gsap.timeline({ delay: 0.1 });
-    tl.from(root.querySelectorAll("[data-wm-part]"), { yPercent: 110, duration: 1.3, stagger: 0.08, ease: "power4.out" }, 0)
-      .add(revealWords(root.querySelectorAll("[data-word]")), 0.35)
-      .add(revealUp(root.querySelectorAll("[data-up]")), 0.7)
-      .from(cards, { autoAlpha: 0, y: 80, scale: 0.85, duration: 1.4, stagger: 0.07, ease: "power3.out" }, 0.55);
+    tl.from(root.querySelector('[data-window="centre"]'), { xPercent: 12, autoAlpha: 0, duration: 1.6, ease: "power3.out" }, 0)
+      .from(root.querySelector('[data-window="left"]'), { xPercent: -20, autoAlpha: 0, duration: 1.6, ease: "power2.out" }, 0.2)
+      .from(root.querySelector('[data-window="right"]'), { xPercent: 20, autoAlpha: 0, duration: 1.6, ease: "power2.out" }, 0.2)
+      .add(revealWords(root.querySelectorAll("[data-word]")), 0.4)
+      .add(revealUp(root.querySelectorAll("[data-up]")), 0.7);
 
-    // pointer: cards drift at their own depth
-    const movers = cards.map((c) => ({
-      d: Number(c.dataset.depth),
-      x: gsap.quickTo(c, "x", { duration: 1.1, ease: "power3.out" }),
-      y: gsap.quickTo(c, "y", { duration: 1.1, ease: "power3.out" }),
-      ry: gsap.quickTo(c, "rotationY", { duration: 1.1, ease: "power3.out" }),
-    }));
-    const onMove = (e: PointerEvent) => {
-      const nx = e.clientX / window.innerWidth - 0.5;
-      const ny = e.clientY / window.innerHeight - 0.5;
-      movers.forEach((m) => {
-        m.x(nx * 36 * m.d);
-        m.y(ny * 28 * m.d);
-        m.ry(nx * 14 * m.d);
-      });
-    };
-    if (matchMedia("(pointer: fine)").matches) window.addEventListener("pointermove", onMove, { passive: true });
-
-    // scroll: the cards spread out and the wordmark eases up
-    cards.forEach((c) => {
-      const side = Number(c.dataset.x) < 50 ? -1 : 1;
-      gsap.to(c.firstElementChild, { xPercent: side * 60 * Number(c.dataset.depth), yPercent: -40 * Number(c.dataset.depth), ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 } });
+    // a soft sideways sway, each tooth on its own rhythm
+    root.querySelectorAll<HTMLElement>("[data-float]").forEach((el, i) => {
+      gsap.to(el, { x: i === 2 ? 8 : -12, duration: 4 + i * 0.7, ease: "sine.inOut", yoyo: true, repeat: -1, delay: i * 0.5 });
     });
-    gsap.to(word, { yPercent: -18, opacity: 0.35, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true } });
 
-    return () => window.removeEventListener("pointermove", onMove);
+    // scroll: the side teeth slide out sideways, the middle one holds
+    const st = { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 };
+    gsap.to(root.querySelector('[data-window="left"]'), { xPercent: -45, ease: "none", scrollTrigger: st });
+    gsap.to(root.querySelector('[data-window="right"]'), { xPercent: 45, ease: "none", scrollTrigger: st });
   });
 
   return (
-    <section ref={ref} id="hero" aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-surface pt-[8.5rem] text-foreground">
-      {/* the giant wordmark, tooth for the N */}
-      <div data-wordmark className="wrap" aria-hidden="true">
-        <p className="f-head -mb-[0.2em] flex items-end gap-[0.03em] overflow-hidden pb-[0.2em] text-[clamp(3.6rem,18vw,17.6rem)] font-bold leading-[0.82] tracking-[-0.045em] text-brand">
-          <span data-wm-part className="inline-block">
-            <Mark heavy className="h-[0.74em] w-auto" />
-          </span>
-          <span data-wm-part className="inline-block">gwasheng</span>
-        </p>
+    <section ref={ref} id="hero" aria-labelledby="hero-heading" className="relative isolate min-h-[100svh] overflow-hidden bg-header-background text-white">
+      {/* the row of tooth windows: two slow ones at the sides, the reel in the middle */}
+      <div className="absolute inset-0 -z-10">
+        <ToothWindow id="left" photos={WINDOWS.left} every={7000} offset={1800} className="-left-[14vw] top-[24%] w-[34vw] opacity-55 max-md:hidden" sizes="34vw" />
+        <ToothWindow id="right" photos={WINDOWS.right} every={7000} offset={5200} className="-right-[14vw] top-[24%] w-[34vw] opacity-55 max-md:hidden" sizes="34vw" />
+        <ToothWindow id="centre" photos={WINDOWS.centre} every={EVERY} offset={0} priority onChange={setShown} className="left-1/2 top-[11svh] w-[min(34vw,28rem)] -translate-x-1/2 max-md:top-[13svh] max-md:w-[56vw]" sizes="(min-width:768px) 34vw, 56vw" />
       </div>
+      <div aria-hidden="true" /* taste-skill-ignore: neutral scrim under the headline over the photos */ className="absolute inset-x-0 bottom-0 -z-10 h-[58%] max-md:h-[72%] bg-[linear-gradient(to_top,rgba(0,0,0,.72)_0%,rgba(0,0,0,.45)_45%,rgba(0,0,0,0)_100%)]" />
 
-      <div className="relative" style={{ perspective: "1400px" }}>
-        {/* floating cards (desktop) */}
-        <div className="pointer-events-none absolute inset-0 hidden lg:block">
-          {CARDS.map((c) => (
-            <div key={c.label} data-card data-depth={c.depth} data-x={c.x} className="absolute will-change-transform" style={{ left: `${c.x}%`, top: `${c.y}%`, width: `${c.w}%`, transformStyle: "preserve-3d" }}>
-              <figure className="will-change-transform" style={{ transform: `rotate(${c.r}deg)` }}>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[14px]">
-                  <Image src={c.src} alt={c.alt} fill sizes="14vw" className="object-cover" style={{ objectPosition: c.pos }} />
-                </div>
-                <figcaption className="mt-2.5 text-center leading-tight">
-                  <span className="block text-[14px] font-semibold">{c.label}</span>
-                  <span className="block text-[13px] text-muted">{c.note}</span>
-                </figcaption>
-              </figure>
-            </div>
-          ))}
+      <div className="wrap relative flex min-h-[100svh] flex-col items-center justify-end pb-12 pt-40 text-center">
+        <p data-up className="text-[clamp(1.15rem,1.9vw,1.55rem)] font-medium italic text-[#b9dccb]">
+          {KICKER}
+        </p>
+        <h1 id="hero-heading" className="mt-2 text-[clamp(3rem,9.2vw,8.4rem)] leading-[0.95] tracking-[-0.04em]">
+          <SplitWords>{HEADING}</SplitWords>
+        </h1>
+        <p data-up className="mt-5 max-w-xl text-[clamp(16px,1.3vw,18px)] text-white/85">
+          {SUB}
+        </p>
+        <div data-up className="mt-8 flex flex-wrap justify-center gap-3">
+          <Button href="/contact#book" variant="light" size="lg">
+            Request a visit
+          </Button>
+          <Button href={`tel:${SITE.phone.tel}`} variant="sage" size="lg">
+            Call {SITE.phone.display}
+          </Button>
         </div>
 
-        {/* the words, centred */}
-        <div className="wrap relative flex min-h-[calc(100svh-8.5rem-clamp(3.3rem,14.4vw,14rem))] flex-col items-center justify-center py-14 text-center lg:min-h-[38rem]">
-          <h1 id="hero-heading" className="max-w-[14ch] text-[clamp(2.6rem,5.6vw,5.2rem)] leading-[1.0]">
-            <SplitWords>{HEADING}</SplitWords>
-          </h1>
-          <p data-up className="mt-6 max-w-lg text-[clamp(17px,1.35vw,19px)]">
-            {SUB}
-          </p>
-          <div data-up className="mt-9 flex flex-wrap justify-center gap-3">
-            <Button href="/contact#book" size="lg">
-              Request a visit
-            </Button>
-            <Button href={`tel:${SITE.phone.tel}`} variant="ghost" size="lg">
-              Call {SITE.phone.display}
-            </Button>
-          </div>
-          <p data-up className="mt-6 text-[15px] text-muted">
-            <span className="font-semibold text-foreground">4.1</span> from 18 Google reviews &middot; &ldquo;Explains everything and gives a chance for questions.&rdquo; {/* real Google rating and review; CONFIRM */}
-          </p>
+        {/* the two live corners (desktop): Welkom time, and what the reel is showing */}
+        <div data-up className="absolute inset-x-0 bottom-12 hidden justify-between px-(--gutter) text-[15px] text-white/85 md:flex">
+          <span className="tnum">{time ? `Welkom ${time}` : "Welkom"}</span>
+          <span aria-hidden="true" className="overflow-hidden">
+            <span key={shown} className="inline-block animate-[caption_.7s_var(--motion-ease)_both]">
+              {WINDOWS.centre[shown].caption}
+            </span>
+          </span>
         </div>
-
-        {/* phones: the same cards as a swipeable row */}
-        <ul className="grid grid-cols-3 gap-3 px-(--gutter) pb-12 lg:hidden">
-          {CARDS.slice(0, 3).map((c, i) => (
-            <li key={c.label} data-up style={{ transform: `rotate(${i % 2 ? 2.5 : -2.5}deg)` }}>
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[14px]">
-                <Image src={c.src} alt={c.alt} fill sizes="33vw" className="object-cover" style={{ objectPosition: c.pos }} />
-              </div>
-              <p className="mt-2 text-center text-[14px] font-semibold leading-tight">{c.label}</p>
-              <p className="text-center text-[13px] leading-tight text-muted">{c.note}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
