@@ -5,12 +5,12 @@
    ------------------------------------------------------------------
    Rendered once in app/layout.tsx.
 
-   Two tiers: a slim strip with the phone number and today's "open
-   now" line (the number is missing from Google, so it is on every
-   screen), then the bar itself: the tooth-N wordmark, plain links in
-   the body font with a sage dot under the current one, and "Request
-   a visit". See-through over the teal hero, solid white once you
-   scroll; the strip folds away as the bar compacts.
+   One bar (the top strip was removed at the client's request): the
+   tooth-N wordmark, plain links in the body font with a sage dot
+   under the current one, and "Request a visit". See-through over the
+   teal hero on every page, solid white once the hero has scrolled
+   away. The phone number lives in the hero, the phone menu and the
+   footer.
 
    Phone: a full-screen teal overlay; the links come in line by line
    from behind a mask, with the phone number and address at the foot.
@@ -24,7 +24,6 @@
 import Link from "next/link";
 import Button from "@/components/buttons/Button";
 import { Logo } from "@/components/ui/brand/Logo";
-import { useOpenState } from "@/components/ui/openstatus/useOpenState";
 import { NAV_LINKS, SITE } from "@/components/ui/site";
 import { useNavbar } from "./useNavbar";
 
@@ -38,31 +37,11 @@ const CTA = { label: "Request a visit", href: "/contact#book" };
    ================================================================== */
 export default function Navbar() {
   const nav = useNavbar({ transparentOverHero: true, compactAt: 40, hideOnScroll: true });
-  const open = useOpenState();
   const clear = nav.overHero && !nav.menuOpen;
 
   return (
     <>
       <header className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-site ${nav.hidden ? "-translate-y-full" : ""}`}>
-        <div className={`overflow-hidden transition-[max-height,opacity] duration-500 ease-site ${nav.compact || nav.menuOpen ? "max-h-0 opacity-0" : "max-h-10 opacity-100"} ${clear ? "bg-black/15 text-white" : "bg-brand text-white"}`}>
-          <div className="wrap flex h-10 items-center justify-between text-[14px]">
-            <a href={`tel:${SITE.phone.tel}`} className="inline-flex h-10 items-center font-semibold">
-              Call {SITE.phone.display}
-            </a>
-            <span className="hidden items-center gap-2 text-white/85 sm:flex">
-              {open && (
-                <>
-                  <span className={`size-2 rounded-full ${open.open ? "bg-[#9fcab4]" : "bg-white/50"}`} aria-hidden="true" />
-                  {open.line}
-                </>
-              )}
-              <span className="mx-2 text-white/40" aria-hidden="true">
-                ·
-              </span>
-              {SITE.addressLine}
-            </span>
-          </div>
-        </div>
         <div className={`transition-colors duration-500 ease-site ${clear ? "bg-transparent text-white" : "bg-white text-foreground"} ${nav.menuOpen ? "!bg-transparent !text-white" : ""}`}>
           <nav aria-label="Main" className="wrap flex h-20 items-center justify-between gap-6">
             <Link href="/" onClick={(e) => nav.go(e, "/")} className="relative z-10 inline-flex min-h-12 items-center text-[30px] leading-none" aria-label="Ngwasheng Dental, home">
