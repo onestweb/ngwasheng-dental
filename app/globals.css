@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* Ngwasheng Dental. Brand source: the logo's teal tooth outline (#1D5C63)
+   becomes --brand; the sage diagonal that turns it into an N (#5E9C82)
+   becomes --accent. Flat colour only: sections step between white and
+   teal-mist, never lines. */
+:root {
+  --brand: #1d5c63;
+  --accent: #5e9c82;
+  --brand-hover: #164a50;
+  --brand-light: #e8f1f0;
+  --accent-hover: #4e8a71;
+  --accent-light: #e5f0ea;
+
+  --background: #ffffff;
+  --foreground: #12232a;
+  --surface: #e8f1f0;
+  --surface-hover: #dbe9e7;
+  --white: #ffffff;
+  --muted: #4e5f63;
+  --border: #d3e3e0;
+  --border-strong: #b5cfca;
+  --header-background: #12363a;
+  --header-foreground: #ffffff;
+  --focus-ring: #1d5c63;
+
+  /* The tooth-N is drawn in one steady line with soft corners:
+     gently rounded rectangles, never pills */
+  --shape-control: 14px;
+  --shape-card: 20px;
+  --shape-media: 16px;
+
+  --container: 80rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --motion-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --hero-shade: color-mix(in oklch, #12363a 60%, transparent);
+  --wa-bg: #1d5c63;
+  --wa-fg: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-light: var(--brand-light);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-light: var(--accent-light);
+  --color-white: var(--white);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-header-background: var(--header-background);
+  --color-header-foreground: var(--header-foreground);
+  --color-focus-ring: var(--focus-ring);
+  --radius-control: var(--shape-control);
+  --radius-card: var(--shape-card);
+  --radius-media: var(--shape-media);
+  --ease-site: var(--motion-ease);
+  --font-sans: var(--font-body-face);
+  --font-head: var(--font-heading-face);
+  --font-body: var(--font-body-face);
+}
+
+@layer base {
+  html { font-family: var(--font-body-face), sans-serif; scroll-behavior: auto; }
+  body { background: var(--background); color: var(--foreground); font-size: 17px; line-height: 1.6; }
+  h1, h2, h3, h4 { font-family: var(--font-heading-face), sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--accent); color: var(--foreground); }
+  input, select, textarea { font-size: 16px; }
+}
+
+@layer utilities {
+  .f-head { font-family: var(--font-heading-face), sans-serif; }
+  .f-body { font-family: var(--font-body-face), sans-serif; }
+  .wrap { margin-inline: auto; max-width: var(--container); padding-inline: var(--gutter); }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+/* WhatsApp / assistant launcher breathing, off under reduced motion */
+@keyframes wa-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.wa-breathe { animation: wa-breathe 3.2s var(--motion-ease) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
