@@ -37,7 +37,7 @@ const CTA = { label: "Request a visit", href: "/contact#book" };
    2. NAVBAR
    ================================================================== */
 export default function Navbar() {
-  const nav = useNavbar({ transparentOverHero: false, compactAt: 40, hideOnScroll: true });
+  const nav = useNavbar({ transparentOverHero: true, compactAt: 40, hideOnScroll: true });
   const open = useOpenState();
   const clear = nav.overHero && !nav.menuOpen;
 
