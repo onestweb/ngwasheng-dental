@@ -5,23 +5,24 @@
    ------------------------------------------------------------------
    <FirstVisit />  id="first-visit"
 
-   A sideways strip of four tall photo cards, one per step of a first
-   visit, each with its title and a short paragraph under the photo.
-   On wide screens the strip moves sideways as you scroll down (GSAP
-   ScrollTrigger, pinned); on phones and under reduced motion it is a
-   swipeable row. Ends with a link to the contact page.
+   The dial. On wide screens the section fills the screen on the dark
+   teal and pins: the whole visit sits inside one large circle, a sage
+   ring fills around it as you scroll, and each step lights up on the
+   ring and takes the centre of the circle in turn. A photo of that
+   moment sits behind the centre, softly. On phones and under reduced
+   motion the steps are a plain list on the same dark ground.
+   Ends with a link to the contact page.
+   Client reference: kopp "How it works: Dial".
 
    Sections in this file:
      1. CONTENT
      2. SECTION
    ================================================================== */
 
-import { useRef } from "react";
+import Image from "next/image";
+import { useRef, useState } from "react";
 import Button from "@/components/buttons/Button";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
-import Photo from "@/components/ui/media/Photo";
-import Reveal from "@/components/ui/reveal/Reveal";
-import SectionHeading from "@/components/ui/sectionheading/SectionHeading";
 import { VISIT_STEPS } from "@/lib/content";
 
 /* ==================================================================
@@ -29,50 +30,118 @@ import { VISIT_STEPS } from "@/lib/content";
    ================================================================== */
 const TITLE = "Your first visit, step by step";
 const TEXT = "So you know exactly what will happen before you arrive.";
+const SHORT = ["Book", "Talk", "See", "Decide"];
 const PHOTOS = [
-  { src: "/photos/dentist-patient-light-sm.jpg", alt: "A patient arriving for her appointment", pos: "60% 40%" },
-  { src: "/photos/hygienist-explaining-sm.jpg", alt: "A patient talking with the dental team", pos: "40% 40%" },
-  { src: "/photos/braces-closeup-sm.jpg", alt: "A close look at a patient's teeth", pos: "50% 40%" },
-  { src: "/photos/two-dentists-scan-sm.jpg", alt: "Dentists explaining what they found", pos: "50% 40%" },
+  { src: "/photos/dentist-patient-light-sm.jpg", pos: "60% 40%" },
+  { src: "/photos/hygienist-explaining-sm.jpg", pos: "40% 40%" },
+  { src: "/photos/braces-closeup-sm.jpg", pos: "50% 40%" },
+  { src: "/photos/two-dentists-scan-sm.jpg", pos: "50% 40%" },
 ];
+const DESKTOP = "(min-width: 1024px) and (min-height: 700px)";
+const R = 46; // ring radius in the 100x100 dial
+const LEN = 2 * Math.PI * R;
 
 /* ==================================================================
    2. SECTION
    ================================================================== */
 export default function FirstVisit() {
-  const pin = useRef<HTMLDivElement | null>(null);
-  useGsap(pin, (root) => {
-    const track = root.querySelector<HTMLElement>("[data-track]");
-    if (!track || !matchMedia("(min-width: 1024px)").matches) return;
-    const dist = () => track.scrollWidth - root.clientWidth + 48;
-    gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: root, start: "top 12%", end: () => `+=${dist()}`, scrub: 0.6, pin: true, invalidateOnRefresh: true } });
+  const ref = useRef<HTMLElement | null>(null);
+  const [active, setActive] = useState(0);
+  const [pinned, setPinned] = useState(false);
+  const n = VISIT_STEPS.length;
+
+  useGsap(ref, (root) => {
+    const mm = gsap.matchMedia();
+    mm.add(DESKTOP, () => {
+      setPinned(true);
+      const ring = root.querySelector("[data-ring]");
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: root.querySelector("[data-stage]"),
+          start: "top top",
+          end: () => `+=${innerHeight * n * 0.8}`,
+          pin: true,
+          scrub: 0.4,
+          onUpdate: (s) => setActive(Math.min(n - 1, Math.floor(s.progress * n * 0.999))),
+        },
+      });
+      tl.fromTo(ring, { strokeDashoffset: LEN }, { strokeDashoffset: 0, ease: "none" });
+      return () => {
+        setPinned(false);
+        setActive(0);
+      };
+    });
+    gsap.from(root.querySelectorAll("[data-up]"), { autoAlpha: 0, y: 30, stagger: 0.08, duration: 1, ease: "power3.out", scrollTrigger: { trigger: root, start: "top 75%", once: true } });
+    return () => mm.revert();
   });
 
   return (
-    <Reveal id="first-visit" labelledBy="visit-h" className="overflow-hidden py-[clamp(5rem,12vw,10rem)]">
-      <div className="wrap">
-        <SectionHeading id="visit-h" title={TITLE} mark="step by step" text={TEXT} align="split" />
-      </div>
-      <div ref={pin} className="mt-14">
-        <ol data-track className="wrap grid gap-10 sm:grid-cols-2 lg:flex lg:w-max lg:max-w-none lg:gap-5">
+    <section ref={ref} id="first-visit" aria-labelledby="visit-h" className="bg-header-background text-white">
+      <div data-stage className="wrap relative grid gap-12 py-[clamp(5rem,11vw,8rem)] lg:h-svh lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:py-0">
+        <div>
+          <h2 id="visit-h" data-up className="text-[clamp(2.4rem,4.6vw,4.4rem)] tracking-[-0.035em]">
+            Your first visit, <span className="text-[#9fcab4]">step by step</span>
+          </h2>
+          <p data-up className="mt-5 max-w-sm text-[18px] text-white/80">
+            {TEXT}
+          </p>
+          <div data-up className="mt-9">
+            <Button href="/contact" variant="light">
+              Contact the practice
+            </Button>
+          </div>
+          <span className="sr-only">{TITLE}</span>
+        </div>
+
+        {/* The dial (wide screens) */}
+        <div className={`relative mx-auto aspect-square w-[min(36rem,72svh)] ${pinned ? "" : "hidden"}`} aria-hidden="true">
+            <div className="absolute inset-[9%] overflow-hidden rounded-full">
+              {PHOTOS.map((p, i) => (
+                <Image key={p.src} src={p.src} alt="" fill sizes="36rem" className={`object-cover transition-[opacity,transform] duration-1000 ease-site ${i === active ? "scale-100 opacity-30" : "scale-110 opacity-0"}`} style={{ objectPosition: p.pos }} />
+              ))}
+            </div>
+            <svg viewBox="0 0 100 100" className="absolute inset-0 size-full -rotate-90">
+              <circle cx="50" cy="50" r={R} fill="none" stroke="rgba(255,255,255,.14)" strokeWidth="0.8" />
+              <circle data-ring cx="50" cy="50" r={R} fill="none" stroke="#9fcab4" strokeWidth="1.6" strokeLinecap="round" strokeDasharray={LEN} strokeDashoffset={LEN} />
+            </svg>
+            {SHORT.map((s, i) => {
+              const a = (i / n) * Math.PI * 2 - Math.PI / 2;
+              const on = i <= active;
+              return (
+                <span key={s} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${50 + R * Math.cos(a)}%`, top: `${50 + R * Math.sin(a)}%` }}>
+                  <span className={`block size-4 rounded-full border-2 transition-colors duration-500 ${on ? "border-[#9fcab4] bg-[#9fcab4]" : "border-white/40 bg-header-background"}`} />
+                  <span className={`absolute left-1/2 top-6 -translate-x-1/2 whitespace-nowrap text-[14px] font-semibold transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-45"}`}>{s}</span>
+                </span>
+              );
+            })}
+            <div className="absolute inset-[22%] grid place-items-center text-center">
+              {VISIT_STEPS.map((s, i) => (
+                <div key={s.title} className={`col-start-1 row-start-1 transition-[opacity,transform,filter] duration-700 ease-site ${i === active ? "translate-y-0 opacity-100 blur-0" : i < active ? "-translate-y-6 opacity-0 blur-sm" : "translate-y-6 opacity-0 blur-sm"}`}>
+                  <p className="f-head text-[clamp(2rem,3.2vw,3rem)] font-semibold leading-[1.02] tracking-[-0.03em]">{s.title}</p>
+                  <p className="mx-auto mt-4 max-w-[20rem] text-[17px] leading-[1.5] text-white/85">{s.text}</p>
+                </div>
+              ))}
+            </div>
+        </div>
+
+        {/* The same steps as a list (phones, reduced motion, and screen readers) */}
+        <ol className={pinned ? "sr-only" : "grid gap-10"}>
           {VISIT_STEPS.map((s, i) => (
-            <li key={s.title} className="lg:w-[30rem] lg:shrink-0">
-              <Photo {...PHOTOS[i]} position={PHOTOS[i].pos} className="aspect-[4/5]" reveal={false} sizes="(min-width:1024px) 30rem, (min-width:640px) 50vw, 100vw" />
-              <h3 className="mt-6 text-[clamp(1.6rem,2.4vw,2.1rem)]">{s.title}</h3>
-              <p className="mt-3 max-w-md text-[17px]">{s.text}</p>
+            <li data-up key={s.title} className="grid grid-cols-[3.25rem_1fr] gap-5">
+              <span aria-hidden="true" className="relative size-[3.25rem]">
+                <svg viewBox="0 0 100 100" className="size-full -rotate-90">
+                  <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.18)" strokeWidth="6" />
+                  <circle cx="50" cy="50" r="44" fill="none" stroke="#9fcab4" strokeWidth="6" strokeLinecap="round" strokeDasharray={2 * Math.PI * 44} strokeDashoffset={2 * Math.PI * 44 * (1 - (i + 1) / n)} />
+                </svg>
+              </span>
+              <div>
+                <h3 className="text-[clamp(1.6rem,6vw,2.1rem)] tracking-[-0.02em]">{s.title}</h3>
+                <p className="mt-2 text-[17px] text-white/85">{s.text}</p>
+              </div>
             </li>
           ))}
-          <li className="flex flex-col justify-center rounded-card bg-brand p-8 text-white lg:w-[24rem] lg:shrink-0">
-            <p className="f-head text-[32px] font-semibold leading-tight">Ready when you are.</p>
-            <p className="mt-3 text-white/85">Call, WhatsApp or send a request, and we&rsquo;ll find you a time.</p>
-            <div className="mt-8">
-              <Button href="/contact" variant="light">
-                Contact the practice
-              </Button>
-            </div>
-          </li>
         </ol>
       </div>
-    </Reveal>
+    </section>
   );
 }

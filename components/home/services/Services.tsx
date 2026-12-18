@@ -210,9 +210,9 @@ export default function Services() {
               <Link
                 href={`/treatments#${t.id}`}
                 data-strip
-                className="flex min-h-14 items-center justify-between gap-6 rounded-[14px] bg-surface px-6 py-3 transition-colors duration-500 ease-site hover:bg-[#dbe9e6] group-data-[open]:rounded-b-none group-data-[open]:bg-header-background group-data-[open]:text-white"
+                className="flex min-h-14 items-center justify-between gap-6 rounded-[14px] px-6 py-3 transition-[background-color,color,padding] duration-500 ease-site hover:pl-8 hover:text-brand group-data-[open]:rounded-b-none group-data-[open]:bg-header-background group-data-[open]:text-white"
               >
-                <span className="f-head text-[clamp(1.35rem,2vw,1.8rem)] font-semibold leading-tight tracking-[-0.01em]">{t.name.replace(" and consultations", "")}</span>
+                <span className="f-head text-[clamp(1.5rem,2.4vw,2.2rem)] font-semibold leading-tight tracking-[-0.02em]">{t.name.replace(" and consultations", "")}</span>
                 <span className="shrink-0 text-[15px] font-medium text-brand transition-colors duration-500 group-data-[open]:text-[#9fcab4]">{t.time}</span>
               </Link>
               <div data-panel className="[transform-style:preserve-3d]">

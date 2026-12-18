@@ -1,70 +1,105 @@
+"use client";
+
 /* ==================================================================
    02 THE PRACTICE
    ------------------------------------------------------------------
    <Practice />  after the hero, id="practice" (nav: About the practice)
 
-   Editorial: one large statement about the practice set across the
-   page, then three photos in a staggered row (the middle one taller),
-   then two short columns on the approach and the community it
-   serves, with a link to the treatments page.
+   No boxes: one sentence set across the whole page, with small photos
+   sitting inside the line like words. As you scroll, the sentence fills
+   in word by word from pale to ink (scrubbed to the scroll), and each
+   photo opens out of a slit as the words reach it. Under it, two short
+   paragraphs in plain text and a link to the treatments.
+   Client references: kopp "section transitions / scroll animations",
+   Lazman Studio "The Manifesto".
 
    Sections in this file:
      1. CONTENT
      2. SECTION
    ================================================================== */
 
+import Image from "next/image";
+import { Fragment, useRef } from "react";
 import Button from "@/components/buttons/Button";
-import Photo from "@/components/ui/media/Photo";
-import Reveal from "@/components/ui/reveal/Reveal";
-import { SplitWords } from "@/components/ui/motion/motion";
+import { gsap, useGsap } from "@/components/ui/motion/motion";
 
 /* ==================================================================
    1. CONTENT
+   ------------------------------------------------------------------
+   The sentence is split into parts; a part with `img` is a photo that
+   sits in the line between the words around it.
    ================================================================== */
-const TITLE = "We talk you through it";
-const STATEMENT = "A Welkom Central practice where you never leave the chair wondering what was done, or why.";
-const COLUMNS = [
-  { title: "Our approach", text: "Every visit starts with a conversation and ends with a plan you understand. The dentist shows you what was found, explains each option and its cost, and answers every question before any treatment starts." },
-  { title: "Who we see", text: "Families, pensioners, students and people working in town, from 11 Mooi Street in Welkom Central. Check-ups, fillings, extractions, root canals, dentures and care for children." },
+type Part = { text: string } | { img: string; alt: string; pos?: string };
+const SENTENCE: Part[] = [
+  { text: "We talk you through" },
+  { img: "/photos/hygienist-explaining-sm.jpg", alt: "A dental assistant explaining treatment to a patient", pos: "40% 40%" },
+  { text: "every tooth," },
+  { img: "/photos/two-dentists-scan-sm.jpg", alt: "Two dentists looking closely at a patient's teeth", pos: "50% 40%" },
+  { text: "every option and every cost," },
+  { img: "/photos/patient-chair-view-sm.jpg", alt: "A patient in the dental chair", pos: "60% 50%" },
+  { text: "before anything is done." },
 ];
-const PHOTOS = [
-  { src: "/photos/hygienist-explaining.jpg", alt: "A dental assistant explaining a treatment to an older patient", pos: "40% 40%", cls: "aspect-[3/4] lg:mt-24" },
-  { src: "/photos/two-dentists-scan.jpg", alt: "Two dentists looking closely at a patient's teeth", pos: "50% 40%", cls: "aspect-[3/4] lg:aspect-[3/5]" },
-  { src: "/photos/patient-chair-view.jpg", alt: "A patient in the dental chair, seen from beside the dentist", pos: "60% 50%", cls: "aspect-[3/4] lg:mt-40" },
+const COLUMNS = [
+  "Every visit starts with a conversation and ends with a plan you understand. The dentist shows you what was found, explains each option and its cost, and answers every question before treatment starts.",
+  "Families, pensioners, students and people working in town come to 11 Mooi Street in Welkom Central for check-ups, fillings, extractions, root canals, dentures and care for children.",
 ];
 
 /* ==================================================================
    2. SECTION
    ================================================================== */
 export default function Practice() {
+  const ref = useRef<HTMLElement | null>(null);
+
+  useGsap(ref, (root) => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: root.querySelector("[data-line]"), start: "top 80%", end: "bottom 45%", scrub: 0.5 } });
+    // Each word and photo takes its turn in reading order.
+    root.querySelectorAll("[data-fill],[data-pic]").forEach((el, i) => {
+      if (el.hasAttribute("data-pic"))
+        tl.fromTo(el, { clipPath: "inset(48% 0% 48% 0% round 999px)" }, { clipPath: "inset(0% 0% 0% 0% round 999px)", duration: 1.2, ease: "power2.out" }, i * 0.5);
+      else tl.fromTo(el, { opacity: 0.16 }, { opacity: 1, duration: 0.6, ease: "none" }, i * 0.5);
+    });
+    gsap.from(root.querySelectorAll("[data-up]"), { autoAlpha: 0, y: 28, stagger: 0.12, duration: 1, ease: "power3.out", scrollTrigger: { trigger: root.querySelector("[data-cols]"), start: "top 85%", once: true } });
+  });
+
   return (
-    <Reveal id="practice" labelledBy="practice-h" className="py-[clamp(5rem,12vw,10rem)]">
+    <section ref={ref} id="practice" aria-labelledby="practice-h" className="py-[clamp(6rem,14vw,12rem)]">
       <div className="wrap">
-        <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-end lg:gap-16">
-          <h2 id="practice-h" className="text-[clamp(2.3rem,4.8vw,4.2rem)]">
-            <SplitWords>{TITLE}</SplitWords>
-          </h2>
-          <p data-up className="max-w-xl text-[clamp(1.35rem,2.2vw,2.1rem)] leading-[1.25]">
-            {STATEMENT}
-          </p>
-        </div>
-        <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
-          {PHOTOS.map((p, i) => (
-            <Photo key={p.src} src={p.src} alt={p.alt} position={p.pos} className={`${p.cls} ${i === 2 ? "col-span-2 aspect-[16/10] lg:col-span-1 lg:aspect-[3/4]" : ""}`} sizes="(min-width:1024px) 30vw, 50vw" />
-          ))}
-        </div>
-        <div className="mt-14 grid gap-10 md:grid-cols-2 lg:w-2/3">
+        <h2 id="practice-h" data-line className="text-[clamp(2.1rem,5.4vw,5rem)] font-semibold leading-[1.12] tracking-[-0.03em] [text-wrap:pretty]">
+          <span className="sr-only">We talk you through every tooth, every option and every cost, before anything is done.</span>
+          <span aria-hidden="true">
+            {SENTENCE.map((p, i) =>
+              "text" in p ? (
+                <Fragment key={i}>
+                  {p.text.split(" ").map((w, j) => (
+                    <Fragment key={j}>
+                      <span data-fill className={/every|cost|done/.test(w) && i > 0 ? "text-brand" : ""}>
+                        {w}
+                      </span>{" "}
+                    </Fragment>
+                  ))}
+                </Fragment>
+              ) : (
+                <Fragment key={i}>
+                  <span data-pic className="relative mx-[0.06em] inline-block h-[0.82em] w-[1.9em] translate-y-[0.08em] overflow-hidden rounded-full align-baseline">
+                    <Image src={p.img} alt="" fill sizes="160px" className="object-cover" style={{ objectPosition: p.pos }} />
+                  </span>{" "}
+                </Fragment>
+              ),
+            )}
+          </span>
+        </h2>
+
+        <div data-cols className="mt-[clamp(3.5rem,7vw,6rem)] grid gap-8 md:grid-cols-2 lg:ml-[33%] lg:gap-14">
           {COLUMNS.map((c) => (
-            <div data-up key={c.title}>
-              <h3 className="text-[24px]">{c.title}</h3>
-              <p className="mt-3 text-[18px]">{c.text}</p>
-            </div>
+            <p data-up key={c.slice(0, 12)} className="text-[18px] leading-[1.6]">
+              {c}
+            </p>
           ))}
-        </div>
-        <div data-up className="mt-10">
-          <Button href="/treatments">See every treatment explained</Button>
+          <div data-up>
+            <Button href="/treatments">See every treatment explained</Button>
+          </div>
         </div>
       </div>
-    </Reveal>
+    </section>
   );
 }
