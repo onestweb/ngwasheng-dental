@@ -28,10 +28,10 @@ export default function Understanding() {
       <div className="wrap">
         <SectionHeading id="how-h" title={TITLE} text={TEXT} align="split" tone="light" />
       </div>
-      <ol className="wrap mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:none] lg:grid lg:grid-cols-5 lg:overflow-visible">
+      <ol className="wrap mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
         {STAGES.map((s) => (
-          <li data-up key={s.name} className="w-[78vw] shrink-0 snap-start sm:w-[22rem] lg:w-auto">
-            <Photo src={s.src} alt={s.alt} position={s.pos} className="aspect-[3/4]" reveal={false} sizes="(min-width:1024px) 18vw, 78vw" />
+          <li data-up key={s.name}>
+            <Photo src={s.src} alt={s.alt} position={s.pos} className="aspect-[3/4]" reveal={false} sizes="(min-width:1024px) 18vw, 50vw" />
             <h3 className="mt-5 text-[22px]">{s.name}</h3>
             <p className="mt-2 text-[16px] text-white/80">{s.text}</p>
           </li>

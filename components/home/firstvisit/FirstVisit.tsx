@@ -54,15 +54,15 @@ export default function FirstVisit() {
         <SectionHeading id="visit-h" title={TITLE} mark="step by step" text={TEXT} align="split" />
       </div>
       <div ref={pin} className="mt-14">
-        <ol data-track className="wrap flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] lg:w-max lg:max-w-none lg:overflow-visible">
+        <ol data-track className="wrap grid gap-10 sm:grid-cols-2 lg:flex lg:w-max lg:max-w-none lg:gap-5">
           {VISIT_STEPS.map((s, i) => (
-            <li key={s.title} className="w-[80vw] shrink-0 snap-start sm:w-[24rem] lg:w-[30rem]">
-              <Photo {...PHOTOS[i]} position={PHOTOS[i].pos} className="aspect-[4/5]" reveal={false} sizes="(min-width:1024px) 30rem, 80vw" />
+            <li key={s.title} className="lg:w-[30rem] lg:shrink-0">
+              <Photo {...PHOTOS[i]} position={PHOTOS[i].pos} className="aspect-[4/5]" reveal={false} sizes="(min-width:1024px) 30rem, (min-width:640px) 50vw, 100vw" />
               <h3 className="mt-6 text-[clamp(1.6rem,2.4vw,2.1rem)]">{s.title}</h3>
               <p className="mt-3 max-w-md text-[17px]">{s.text}</p>
             </li>
           ))}
-          <li className="flex w-[80vw] shrink-0 snap-start flex-col justify-center rounded-card bg-brand p-8 text-white sm:w-[24rem] lg:w-[24rem]">
+          <li className="flex flex-col justify-center rounded-card bg-brand p-8 text-white lg:w-[24rem] lg:shrink-0">
             <p className="f-head text-[32px] font-semibold leading-tight">Ready when you are.</p>
             <p className="mt-3 text-white/85">Call, WhatsApp or send a request, and we&rsquo;ll find you a time.</p>
             <div className="mt-8">

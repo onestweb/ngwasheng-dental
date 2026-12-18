@@ -32,7 +32,7 @@ type Props = {
 
 const V = {
   solid: "bg-brand text-white hover:bg-brand-hover",
-  sage: "bg-accent text-white hover:bg-accent-hover",
+  sage: "bg-[#3f7a60] text-white hover:bg-[#356a53]",
   light: "bg-white text-foreground hover:bg-surface",
   ghost: "bg-transparent text-foreground ring-2 ring-inset ring-foreground/15 hover:ring-foreground/40",
 };

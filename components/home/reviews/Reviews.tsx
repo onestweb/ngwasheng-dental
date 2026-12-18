@@ -30,8 +30,14 @@ export default function Reviews() {
           <h2 id="reviews-h" className="sr-only">
             What patients say
           </h2>
-          <blockquote>
-            <p className="f-head text-[clamp(2.2rem,4.8vw,4.4rem)] font-semibold leading-[1.05] tracking-[-0.02em]">
+          <div data-up className="flex flex-wrap items-end gap-8">
+            <p>
+              <span className="f-head block text-[clamp(5rem,11vw,9rem)] font-semibold leading-[0.85] tracking-[-0.04em]">{RATING.score}</span>
+              <span className="text-white/75">out of 5, from {RATING.count}</span>
+            </p>
+          </div>
+          <blockquote className="mt-10">
+            <p className="f-head max-w-xl text-[clamp(1.5rem,2.6vw,2.25rem)] font-semibold leading-[1.2] tracking-[-0.01em]">
               <span aria-hidden="true" className="text-[#9fcab4]">&ldquo;</span>
               <SplitWords>{REVIEW.text}</SplitWords>
               <span aria-hidden="true" className="text-[#9fcab4]">&rdquo;</span>
@@ -40,11 +46,7 @@ export default function Reviews() {
               A patient, {REVIEW.source}
             </footer>
           </blockquote>
-          <div data-up className="mt-12 flex flex-wrap items-end gap-8">
-            <p>
-              <span className="f-head block text-[64px] font-semibold leading-none">{RATING.score}</span>
-              <span className="text-white/75">out of 5, from {RATING.count}</span>
-            </p>
+          <div data-up className="mt-8">
             <Button href={GOOGLE} external variant="light">
               Read the reviews
             </Button>

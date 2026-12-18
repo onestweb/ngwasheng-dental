@@ -18,7 +18,7 @@ import { SITE, whatsappHref } from "@/components/ui/site";
 type Props = { title?: string; text?: string; photo?: { src: string; alt: string; pos?: string } };
 
 export default function BookingBand({
-  title = "Have a question about your teeth?",
+  title = "Bring your questions.",
   text = "Ask it in the chair. Book a check-up and we'll explain everything we find.",
   photo = { src: "/photos/dentist-loupes.jpg", alt: "A dentist at work with magnifying loupes", pos: "45% 40%" },
 }: Props) {
@@ -32,7 +32,7 @@ export default function BookingBand({
           <p data-up className="mt-5 max-w-md text-[18px] text-white/85">
             {text}
           </p>
-          <a data-up href={`tel:${SITE.phone.tel}`} className="f-head mt-10 block text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-none hover:text-[#9fcab4]">
+          <a data-up href={`tel:${SITE.phone.tel}`} className="f-head mt-8 inline-block py-2 text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-none hover:text-[#9fcab4]">
             {SITE.phone.display}
           </a>
           <div data-up className="mt-8 flex flex-wrap gap-3">

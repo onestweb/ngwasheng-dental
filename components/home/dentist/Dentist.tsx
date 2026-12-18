@@ -44,7 +44,7 @@ export default function Dentist() {
           <h2 id="dentist-h" className="text-[clamp(2.8rem,6vw,5.4rem)]">
             <SplitWords>{SITE.dentist.name}</SplitWords>
           </h2>
-          <p data-up className="mt-3 text-[18px] font-semibold text-accent">
+          <p data-up className="mt-3 text-[18px] font-semibold text-brand">
             {SITE.dentist.title}
           </p>
           {BIO.map((b) => (

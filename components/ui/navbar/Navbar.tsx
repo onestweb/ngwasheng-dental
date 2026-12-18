@@ -46,7 +46,7 @@ export default function Navbar() {
       <header className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-site ${nav.hidden ? "-translate-y-full" : ""}`}>
         <div className={`overflow-hidden transition-[max-height,opacity] duration-500 ease-site ${nav.compact || nav.menuOpen ? "max-h-0 opacity-0" : "max-h-10 opacity-100"} ${clear ? "bg-black/15 text-white" : "bg-brand text-white"}`}>
           <div className="wrap flex h-10 items-center justify-between text-[14px]">
-            <a href={`tel:${SITE.phone.tel}`} className="font-semibold">
+            <a href={`tel:${SITE.phone.tel}`} className="inline-flex h-10 items-center font-semibold">
               Call {SITE.phone.display}
             </a>
             <span className="hidden items-center gap-2 text-white/85 sm:flex">
@@ -65,7 +65,7 @@ export default function Navbar() {
         </div>
         <div className={`transition-colors duration-500 ease-site ${clear ? "bg-transparent text-white" : "bg-white text-foreground"} ${nav.menuOpen ? "!bg-transparent !text-white" : ""}`}>
           <nav aria-label="Main" className="wrap flex h-20 items-center justify-between gap-6">
-            <Link href="/" onClick={(e) => nav.go(e, "/")} className="relative z-10 text-[30px] leading-none" aria-label="Ngwasheng Dental, home">
+            <Link href="/" onClick={(e) => nav.go(e, "/")} className="relative z-10 inline-flex min-h-12 items-center text-[30px] leading-none" aria-label="Ngwasheng Dental, home">
               <Logo tone={clear || nav.menuOpen ? "light" : "dark"} />
             </Link>
             <ul className="hidden items-center gap-8 lg:flex">
@@ -73,7 +73,7 @@ export default function Navbar() {
                 <li key={l.href}>
                   <Link href={l.href} onClick={(e) => nav.go(e, l.href)} aria-current={nav.current(l.href)} className="relative py-3 text-[16px] font-medium">
                     {l.label}
-                    <span aria-hidden="true" className={`absolute -bottom-0.5 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-accent transition-transform duration-300 ${nav.isActive(l.href) ? "scale-100" : "scale-0"}`} />
+                    <span aria-hidden="true" className={`absolute -bottom-0.5 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-accent transition-transform duration-300 ${nav.isActive(l.href) ? "scale-100 opacity-100" : "scale-50 opacity-0"}`} />
                   </Link>
                 </li>
               ))}

@@ -1,7 +1,10 @@
 /* Privacy policy (POPIA): what the enquiry form and the assistant do with
-   a visitor's details. CONFIRM with the practice before launch. */
+   a visitor's details. Uses the shared page hero and a reveal section.
+   CONFIRM with the practice before launch. */
 
 import type { Metadata } from "next";
+import PageHero from "@/components/page/PageHero";
+import Reveal from "@/components/ui/reveal/Reveal";
 import { SITE } from "@/components/ui/site";
 
 export const metadata: Metadata = { title: "Privacy policy" };
@@ -16,19 +19,27 @@ const POINTS = [
 
 export default function PrivacyPage() {
   return (
-    <section id="hero" className="bg-header-background pb-20 pt-40 text-white">
-      <div className="wrap max-w-3xl">
-        <h1 className="text-[clamp(2.6rem,6vw,4.6rem)]">Privacy policy</h1>
-        <p className="mt-5 text-[18px] text-white/80">How {SITE.name} handles the details you share through this website.</p>
-        <div className="mt-12 grid gap-4">
-          {POINTS.map(([h, t]) => (
-            <div key={h} className="rounded-card bg-white/8 p-7">
-              <h2 className="text-[24px]">{h}</h2>
-              <p className="mt-2 text-[17px] text-white/85">{t}</p>
-            </div>
-          ))}
+    <>
+      <PageHero
+        title="Your details, kept simple"
+        text={`How ${SITE.name} handles what you share through this website, explained as plainly as everything else.`}
+        photo={{ src: "/photos/hygienist-explaining.jpg", alt: "A patient and the dental team talking in the treatment room", pos: "40% 40%" }}
+      />
+      <Reveal id="policy" labelledBy="policy-h" className="py-[clamp(4rem,9vw,7rem)]">
+        <div className="wrap">
+          <h2 id="policy-h" className="sr-only">
+            Privacy policy
+          </h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {POINTS.map(([h, t]) => (
+              <div data-up key={h} className="rounded-card bg-surface p-7 sm:p-9">
+                <h3 className="text-[24px]">{h}</h3>
+                <p className="mt-3 max-w-[60ch] text-[17px]">{t}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </Reveal>
+    </>
   );
 }

@@ -51,7 +51,7 @@ export default function Services() {
                 <span className="absolute inset-x-3 bottom-3 rounded-[14px] bg-white p-5 transition-transform duration-700 ease-site lg:translate-y-[calc(100%-4.6rem)] lg:group-hover:translate-y-0 lg:group-focus-visible:translate-y-0">
                   <span className="flex items-baseline justify-between gap-4">
                     <span className="f-head text-[22px] font-semibold leading-tight">{t.name.replace(" and consultations", "")}</span>
-                    <span className="shrink-0 text-[14px] text-accent">{t.time}</span>
+                    <span className="shrink-0 text-[14px] text-brand">{t.time}</span>
                   </span>
                   <span className="mt-3 block text-[15px] text-muted">{t.short}</span>
                 </span>

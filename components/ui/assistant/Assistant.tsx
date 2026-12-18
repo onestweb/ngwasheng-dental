@@ -150,7 +150,7 @@ export default function Assistant() {
   return (
     <div className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 flex flex-col items-end gap-3 transition-[opacity,transform] duration-500 ease-site sm:right-6 ${visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}>
       {chat && (
-        <section role="dialog" aria-label={`Instant answers from ${SITE.name}`} className="flex h-[min(34rem,calc(100svh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[20px] bg-white text-foreground shadow-[0_24px_80px_-20px_rgba(15,30,51,.45)]">
+        <section role="dialog" aria-label={`Instant answers from ${SITE.name}`} /* taste-skill-ignore: shadow on a real overlay (dialog, menu, floating launcher) */ className="flex h-[min(34rem,calc(100svh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[20px] bg-white text-foreground shadow-[0_24px_80px_-20px_rgba(15,30,51,.45)]">
           <div className="flex items-center gap-3 bg-brand px-5 py-4 text-white">
             <span className="grid size-10 place-items-center rounded-full bg-white/15 font-semibold" aria-hidden="true">
               {SITE.short.slice(0, 1)}
@@ -184,7 +184,7 @@ export default function Assistant() {
             {typing && (
               <p className="flex w-16 gap-1 rounded-[20px] bg-surface px-4 py-4" aria-label="Typing">
                 {[0, 1, 2].map((d) => (
-                  <span key={d} className="size-2 animate-bounce rounded-full bg-muted" style={{ animationDelay: `${d * 120}ms` }} />
+                  <span key={d} className="size-2 animate-[typing_1.2s_ease-in-out_infinite] rounded-full bg-muted" style={{ animationDelay: `${d * 160}ms` }} />
                 ))}
               </p>
             )}
@@ -208,12 +208,12 @@ export default function Assistant() {
               <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </button>
           </form>
-          <p className="px-5 pb-3 text-[12px] text-muted">Answers come from our website and can be wrong. Times and costs are always confirmed by the practice.</p>
+          <p className="px-5 pb-3 text-[13px] text-muted">Answers come from our website and can be wrong. Times and costs are always confirmed by the practice.</p>
         </section>
       )}
 
       {menu && !chat && (
-        <div role="menu" className="w-[min(21rem,calc(100vw-2rem))] rounded-[20px] bg-white p-3 text-foreground shadow-[0_24px_80px_-20px_rgba(15,30,51,.45)]">
+        <div role="menu" /* taste-skill-ignore: shadow on a real overlay (dialog, menu, floating launcher) */ className="w-[min(21rem,calc(100vw-2rem))] rounded-[20px] bg-white p-3 text-foreground shadow-[0_24px_80px_-20px_rgba(15,30,51,.45)]">
           <p className="px-3 pb-2 pt-1 text-[18px] font-semibold">How can we help?</p>
           <button role="menuitem" type="button" onClick={openChat} className="flex w-full items-center gap-3 rounded-[20px] bg-surface p-3 text-left hover:bg-surface-hover">
             <span className="flex-1">
@@ -236,12 +236,12 @@ export default function Assistant() {
         aria-expanded={menu || chat}
         aria-haspopup="menu"
         aria-label={`Ask ${SITE.name}: instant answers or WhatsApp`}
-        className="flex min-h-14 items-center gap-3 rounded-control bg-(--wa-bg) py-2 pl-2 pr-5 text-(--wa-fg) shadow-[0_14px_40px_-12px_rgba(15,30,51,.55)]"
+        /* taste-skill-ignore: shadow on a real overlay (dialog, menu, floating launcher) */ className="flex min-h-14 items-center gap-3 rounded-control bg-(--wa-bg) p-2 text-(--wa-fg) sm:pr-5 shadow-[0_14px_40px_-12px_rgba(15,30,51,.55)]"
       >
         <span className="grid size-10 place-items-center rounded-full bg-white/15" aria-hidden="true">
           <svg viewBox="0 0 32 32" className="size-5" fill="currentColor"><path d="M16 3C8.8 3 3 8.4 3 15c0 3.4 1.6 6.5 4.1 8.6L6 29l5.6-2.9c1.4.4 2.9.6 4.4.6 7.2 0 13-5.4 13-12S23.2 3 16 3Z" /></svg>
         </span>
-        <span className="text-[16px] font-semibold">{chat || menu ? "Close" : "Ask us anything"}</span>
+        <span className="hidden text-[16px] font-semibold sm:inline">{chat || menu ? "Close" : "Ask us anything"}</span>
       </button>
     </div>
   );
@@ -280,7 +280,7 @@ function LeadCard({ done }: { done: (name: string) => void }) {
       <button type="submit" className="mt-1 min-h-12 rounded-control bg-brand font-semibold text-white">
         Send it on WhatsApp
       </button>
-      <p className="text-[12px] text-muted">We only use these details to reply about your booking. Nothing is stored by this website.</p>
+      <p className="text-[13px] text-muted">We only use these details to reply about your booking. Nothing is stored by this website.</p>
     </form>
   );
 }

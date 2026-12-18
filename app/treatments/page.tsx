@@ -29,7 +29,7 @@ export default function TreatmentsPage() {
       <TreatmentGroup group="cosmetic" flip tone="surface" photo={{ src: "/photos/smile-photo.jpg", alt: "A dentist photographing a patient's smile", pos: "50% 40%" }} />
       <TreatmentGroup group="additional" photo={{ src: "/photos/microscope-treatment.jpg", alt: "A dentist treating a patient under a microscope", pos: "50% 30%" }} />
       <Understanding />
-      <Faq id="treatment-faq" title="Common treatment questions" items={TREATMENT_FAQ} photo={{ src: "/photos/two-dentists-scan.jpg", alt: "Two dentists working together on a patient", pos: "50% 40%" }} flip />
+      <Faq id="treatment-faq" title="Treatment questions" items={TREATMENT_FAQ} photo={{ src: "/photos/two-dentists-scan.jpg", alt: "Two dentists working together on a patient", pos: "50% 40%" }} flip />
       <BookingBand title="Not sure what you need?" text="Book a check-up and the dentist will explain your options and their costs before anything is done." />
     </>
   );

@@ -21,6 +21,7 @@ import { SplitWords } from "@/components/ui/motion/motion";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
+const TITLE = "We talk you through it";
 const STATEMENT = "A Welkom Central practice where you never leave the chair wondering what was done, or why.";
 const COLUMNS = [
   { title: "Our approach", text: "Every visit starts with a conversation and ends with a plan you understand. The dentist shows you what was found, explains each option and its cost, and answers every question before any treatment starts." },
@@ -39,9 +40,14 @@ export default function Practice() {
   return (
     <Reveal id="practice" labelledBy="practice-h" className="py-[clamp(5rem,12vw,10rem)]">
       <div className="wrap">
-        <h2 id="practice-h" className="max-w-5xl text-[clamp(2.1rem,4.6vw,4.1rem)] leading-[1.06]">
-          <SplitWords>{STATEMENT}</SplitWords>
-        </h2>
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-end lg:gap-16">
+          <h2 id="practice-h" className="text-[clamp(2.3rem,4.8vw,4.2rem)]">
+            <SplitWords>{TITLE}</SplitWords>
+          </h2>
+          <p data-up className="max-w-xl text-[clamp(1.35rem,2.2vw,2.1rem)] leading-[1.25]">
+            {STATEMENT}
+          </p>
+        </div>
         <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {PHOTOS.map((p, i) => (
             <Photo key={p.src} src={p.src} alt={p.alt} position={p.pos} className={`${p.cls} ${i === 2 ? "col-span-2 aspect-[16/10] lg:col-span-1 lg:aspect-[3/4]" : ""}`} sizes="(min-width:1024px) 30vw, 50vw" />

@@ -37,7 +37,7 @@ import { SITE } from "@/components/ui/site";
    Card positions are percentages of the hero (desktop). depth sets
    how strongly a card follows the pointer and the scroll.
    ================================================================== */
-const HEADING = "Every step explained, in plain words.";
+const HEADING = "Every step, explained.";
 const SUB = "General dentistry at 11 Mooi Street, Welkom Central. You see what we see, hear every option and its cost, and ask anything before we start.";
 const CARDS = [
   { src: "/photos/face-shield-exam-sm.jpg", alt: "A dentist examining a patient", label: "Check-ups", note: "30 minutes", x: 4, y: 8, w: 13, r: -9, depth: 1.2, pos: "50% 30%" },
@@ -111,12 +111,12 @@ export default function Hero() {
           {CARDS.map((c) => (
             <div key={c.label} data-card data-depth={c.depth} data-x={c.x} className="absolute will-change-transform" style={{ left: `${c.x}%`, top: `${c.y}%`, width: `${c.w}%`, transformStyle: "preserve-3d" }}>
               <figure className="will-change-transform" style={{ transform: `rotate(${c.r}deg)` }}>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] shadow-[0_30px_60px_-30px_rgba(18,54,58,.55)]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[14px]">
                   <Image src={c.src} alt={c.alt} fill sizes="14vw" className="object-cover" style={{ objectPosition: c.pos }} />
                 </div>
                 <figcaption className="mt-2.5 text-center leading-tight">
                   <span className="block text-[14px] font-semibold">{c.label}</span>
-                  <span className="block text-[12px] text-muted">{c.note}</span>
+                  <span className="block text-[13px] text-muted">{c.note}</span>
                 </figcaption>
               </figure>
             </div>
@@ -125,10 +125,10 @@ export default function Hero() {
 
         {/* the words, centred */}
         <div className="wrap relative flex min-h-[calc(100svh-8.5rem-clamp(3.3rem,14.4vw,14rem))] flex-col items-center justify-center py-14 text-center lg:min-h-[38rem]">
-          <h1 id="hero-heading" className="max-w-[16ch] text-[clamp(2.4rem,5vw,4.6rem)] leading-[1.02]">
+          <h1 id="hero-heading" className="max-w-[14ch] text-[clamp(2.6rem,5.6vw,5.2rem)] leading-[1.0]">
             <SplitWords>{HEADING}</SplitWords>
           </h1>
-          <p data-up className="mt-6 max-w-lg text-[clamp(17px,1.35vw,19px)] text-muted">
+          <p data-up className="mt-6 max-w-lg text-[clamp(17px,1.35vw,19px)]">
             {SUB}
           </p>
           <div data-up className="mt-9 flex flex-wrap justify-center gap-3">
@@ -145,14 +145,14 @@ export default function Hero() {
         </div>
 
         {/* phones: the same cards as a swipeable row */}
-        <ul className="flex snap-x gap-3 overflow-x-auto px-(--gutter) pb-12 [scrollbar-width:none] lg:hidden">
-          {CARDS.map((c, i) => (
-            <li key={c.label} data-up className="w-[42vw] max-w-[12rem] shrink-0 snap-start" style={{ transform: `rotate(${i % 2 ? 2.5 : -2.5}deg)` }}>
+        <ul className="grid grid-cols-3 gap-3 px-(--gutter) pb-12 lg:hidden">
+          {CARDS.slice(0, 3).map((c, i) => (
+            <li key={c.label} data-up style={{ transform: `rotate(${i % 2 ? 2.5 : -2.5}deg)` }}>
               <div className="relative aspect-[4/5] overflow-hidden rounded-[14px]">
-                <Image src={c.src} alt={c.alt} fill sizes="42vw" className="object-cover" style={{ objectPosition: c.pos }} />
+                <Image src={c.src} alt={c.alt} fill sizes="33vw" className="object-cover" style={{ objectPosition: c.pos }} />
               </div>
               <p className="mt-2 text-center text-[14px] font-semibold leading-tight">{c.label}</p>
-              <p className="text-center text-[12px] text-muted">{c.note}</p>
+              <p className="text-center text-[13px] leading-tight text-muted">{c.note}</p>
             </li>
           ))}
         </ul>

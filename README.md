@@ -61,3 +61,16 @@ No backend, no CRM: the enquiry form and the assistant hand off to WhatsApp.
 - Google rating, review count and the review quote
 - Photos: Pexels (free licence) stand-ins until the practice sends its own
 - Final domain (site.ts `url`) and `verified` (turns on indexing)
+
+## Checks (design-taste-frontend + impeccable audit, 18 Dec 2026)
+
+- `lint.mjs`: 0 FAIL, 0 WARN. Marked exceptions (`taste-skill-ignore`): neutral scrims under
+  text on photos, and shadows on real overlays (chat dialog, its menu, the floating launcher).
+- `inspect.mjs` at 1440 / 768 / 390: home and contact pass. Left as warnings on purpose:
+  no video (no honest clip of the practice exists yet), font-size count (three-page clinic
+  site), card rows on phones for the treatment lists, one photo on privacy and 404, and the
+  fixed navbar passing over a heading mid-scroll.
+- Functional audit (`../audit.py`), desktop 1280 and phone 390, all pages: every photo loads,
+  nothing stays invisible after scrolling, no sideways scroll, tap targets 40px+, every
+  internal link resolves, FAQ opens, phone menu opens and navigates, the assistant answers and
+  refuses to guess, the form validates and hands off to WhatsApp, no console errors.

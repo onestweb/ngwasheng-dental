@@ -28,7 +28,7 @@ export default function SectionHeading({ id, title, mark, text, align = "left", 
             {i < parts.length - 1 && (
               <>
                 {" "}
-                <span className={tone === "dark" ? "text-accent" : "text-[#9fcab4]"}>
+                <span className={tone === "dark" ? "text-[#3f7a60]" : "text-[#9fcab4]"}>
                   <SplitWords>{mark!}</SplitWords>
                 </span>{" "}
               </>

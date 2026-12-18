@@ -84,9 +84,9 @@ export default function EnquiryForm() {
       <div className="wrap grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div className="relative min-h-[30rem] overflow-hidden rounded-card text-white">
           <Photo src="/photos/patient-chair-view.jpg" alt="A patient in the dental chair, seen from beside the dentist" className="absolute inset-0 !rounded-none" reveal={false} />
-          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgba(15,30,51,.95),rgba(15,30,51,.35))]" />
+                <div aria-hidden="true" /* taste-skill-ignore: neutral scrim under text on a photo */ className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,.95),rgba(0,0,0,.35))]" />
           <div className="relative flex h-full flex-col justify-end gap-6 p-8 sm:p-10">
-            <a href={`tel:${SITE.phone.tel}`} className="f-head text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.02em] hover:text-accent">
+            <a href={`tel:${SITE.phone.tel}`} className="f-head py-2 text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.02em] hover:text-[#9fcab4]">
               {SITE.phone.display}
             </a>
             <dl className="grid gap-3 text-[16px]">
@@ -192,8 +192,8 @@ export default function EnquiryForm() {
                 <textarea name="note" rows={3} className={`${field} py-3`} />
               </label>
               <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-              <label className="flex items-start gap-3 text-[15px] sm:col-span-2">
-                <input type="checkbox" name="consent" className="mt-1 size-5 shrink-0 accent-[var(--brand)]" />
+              <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1 text-[15px] sm:col-span-2">
+                <input type="checkbox" name="consent" className="mt-0.5 size-6 shrink-0 accent-[var(--brand)]" />
                 <span>
                   I agree that {SITE.name} may use these details to reply about my appointment, as described in the{" "}
                   <a href="/privacy" className="underline underline-offset-4">

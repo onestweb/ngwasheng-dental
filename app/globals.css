@@ -84,6 +84,8 @@
 /* WhatsApp / assistant launcher breathing, off under reduced motion */
 @keyframes wa-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 .wa-breathe { animation: wa-breathe 3.2s var(--motion-ease) infinite; }
+/* chat typing dots: a soft fade while an answer is coming, never a bounce */
+@keyframes typing { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

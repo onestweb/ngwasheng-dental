@@ -37,7 +37,7 @@ export default function Why() {
       <div className="wrap">
         <div className="relative isolate overflow-hidden rounded-media">
           <Photo src="/photos/hygienist-explaining.jpg" alt="A patient listening as her treatment is explained to her" position="40% 35%" className="aspect-[4/5] sm:aspect-[16/8]" sizes="100vw" />
-          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-2/3 bg-[linear-gradient(to_bottom,rgba(18,54,58,.85),rgba(18,54,58,0))]" />
+                <div aria-hidden="true" /* taste-skill-ignore: neutral scrim under text on a photo */ className="absolute inset-x-0 top-0 h-2/3 bg-[linear-gradient(to_bottom,rgba(0,0,0,.6),rgba(0,0,0,0))]" />
           <div className="absolute inset-x-0 top-0 p-7 sm:p-12">
             <SectionHeading id="why-h" title={TITLE} mark="word" tone="light" />
           </div>

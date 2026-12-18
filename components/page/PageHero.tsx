@@ -31,7 +31,7 @@ export default function PageHero({ title, text, photo, cta, second }: Props) {
     <section ref={ref} id="hero" aria-labelledby="page-h" className="bg-header-background text-white">
       <div className="wrap grid items-end gap-12 pb-[clamp(3rem,7vw,6rem)] pt-40 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pt-48">
         <div className="pb-4">
-          <h1 id="page-h" className="text-[clamp(2.8rem,6.6vw,6rem)] leading-[0.98]">
+          <h1 id="page-h" className="text-[clamp(2.6rem,5.2vw,4.9rem)] leading-[1.0]">
             <SplitWords>{title}</SplitWords>
           </h1>
           <p data-up className="mt-6 max-w-xl text-[19px] text-white/85">
