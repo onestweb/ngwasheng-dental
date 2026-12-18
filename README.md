@@ -19,7 +19,7 @@ No backend, no CRM: the enquiry form and the assistant hand off to WhatsApp.
 
 ## Pages
 
-- `/` Home: hero (full-bleed photo under a teal wash, after the Grace Dental reference), the practice, why patients choose
+- `/` Home: hero (giant wordmark + floating photo cards, after Spectrum.Life and Superpower on supahero.io), the practice, why patients choose
   us, care and services, meet the dentist, first visit (pinned sideways scroll), patient
   reviews (real Google rating and review), FAQ, location, booking band.
 - `/treatments`: general, preventive, restorative, cosmetic, additional, how treatment works,
@@ -41,10 +41,11 @@ No backend, no CRM: the enquiry form and the assistant hand off to WhatsApp.
 - Navbar: slim strip with the phone number and "open now", then a clean bar with a sage dot
   under the current link; hides on scroll down. Phone: full-screen teal overlay, links rise
   line by line.
-- Hero: after the "Grace Dental" reference from the inspos folder. Full-bleed photo of a
-  patient being talked through her care under a deep teal wash, headline bottom left with
-  the second line in sage, request button + phone pill, a floating card with the real Google
-  rating and review, and a row of four plain facts. Slow zoom-in and scroll drift (GSAP).
+- Hero: two supahero.io references mixed. Spectrum.Life: the name as a giant full-width
+  wordmark (tooth for the N). Superpower: a centred headline with tilted photo cards floating
+  around it, each captioned with a treatment and its time, so the cards "explain". Cards sit
+  at different 3D depths, drift with the pointer and spread apart on scroll (GSAP); on phones
+  they become a swipeable row. Light teal-mist ground with a solid white navbar.
 - Sections: image-led, no icons. Practice: statement + staggered photo trio. Why: wide photo
   with reason cards overlapping it. Services: photo cards with sliding explanation panels.
   First visit: pinned sideways strip of photo cards. Photos open left to right like a page.
