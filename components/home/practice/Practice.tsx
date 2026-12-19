@@ -62,7 +62,7 @@ export default function Practice() {
   });
 
   return (
-    <section ref={ref} id="practice" aria-labelledby="practice-h" className="py-[clamp(6rem,14vw,12rem)]">
+    <section ref={ref} id="practice" aria-labelledby="practice-h" className="py-section">
       <div className="wrap">
         <h2 id="practice-h" data-line className="text-[clamp(2.1rem,5.4vw,5rem)] font-semibold leading-[1.12] tracking-[-0.03em] [text-wrap:pretty]">
           <span className="sr-only">We talk you through every tooth, every option and every cost, before anything is done.</span>

@@ -54,7 +54,7 @@ export default function Dentist() {
   });
 
   return (
-    <section ref={ref} id="dentist" aria-labelledby="dentist-h" className="overflow-hidden bg-surface py-[clamp(5rem,11vw,9rem)]">
+    <section ref={ref} id="dentist" aria-labelledby="dentist-h" className="overflow-hidden bg-surface py-section">
       <h2 id="dentist-h" data-name className="pl-[var(--gutter)] text-[clamp(3.4rem,13.5vw,15rem)] lg:whitespace-nowrap leading-[0.85] tracking-[-0.05em] text-brand">
         {SITE.dentist.name}
       </h2>

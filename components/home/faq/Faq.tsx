@@ -23,7 +23,7 @@ type Props = { id: string; title: string; items: { q: string; a: string }[]; pho
 
 export default function Faq({ id, title, items, photo, tone = "white", flip = false }: Props) {
   return (
-    <Reveal id={id} labelledBy={`${id}-h`} className={`py-[clamp(5rem,12vw,10rem)] ${tone === "surface" ? "bg-surface" : ""}`}>
+    <Reveal id={id} labelledBy={`${id}-h`} className={`py-section ${tone === "surface" ? "bg-surface" : ""}`}>
       <div className={`wrap grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 id={`${id}-h`} className="text-[clamp(2.4rem,4.4vw,4rem)] tracking-[-0.035em]">

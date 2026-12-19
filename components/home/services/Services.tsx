@@ -40,7 +40,7 @@ import { TREATMENTS } from "@/lib/content";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "The care we offer, in plain words";
+const TITLE = "Care, in plain words";
 const TEXT = "General dentistry for every age. Scroll and each treatment unfolds, the way we explain it in the chair.";
 const SHOW: Record<string, { src: string; alt: string; pos?: string }> = {
   "check-up": { src: "/photos/face-shield-exam-sm.jpg", alt: "A dentist examining a patient", pos: "50% 30%" },
@@ -176,7 +176,7 @@ export default function Services() {
 
   return (
     <section ref={ref} id="services" aria-labelledby="services-h" className="bg-white">
-      <div data-stage className="wrap grid gap-12 py-[clamp(5rem,12vw,10rem)] lg:min-h-[100svh] lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16 lg:py-0 lg:pt-24">
+      <div data-stage className="wrap grid gap-12 py-section lg:min-h-[100svh] lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16 lg:py-0 lg:pt-24">
         {/* left: the heading, and a tooth window showing the open treatment */}
         <div className="lg:self-center">
           <SectionHeading id="services-h" title={TITLE} mark="plain words" text={TEXT} />

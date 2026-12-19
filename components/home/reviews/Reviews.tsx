@@ -40,7 +40,7 @@ export default function Reviews() {
   });
 
   return (
-    <section ref={ref} id="reviews" aria-labelledby="reviews-h" className="overflow-hidden bg-header-background py-[clamp(5rem,11vw,9rem)] text-white">
+    <section ref={ref} id="reviews" aria-labelledby="reviews-h" className="overflow-hidden bg-header-background py-section text-white">
       <h2 id="reviews-h" className="sr-only">
         What patients say
       </h2>

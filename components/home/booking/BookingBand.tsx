@@ -46,7 +46,7 @@ export default function BookingBand({
         <div data-shade className="absolute inset-0 bg-[color-mix(in_oklch,var(--header-background)_78%,transparent)]" />
       </div>
 
-      <div className="wrap flex min-h-[inherit] flex-col justify-end py-[clamp(4rem,8vw,7rem)]">
+      <div className="wrap flex min-h-[inherit] flex-col justify-end py-section">
         <h2 id="book-now-h" className="max-w-[14ch] text-[clamp(3.2rem,9vw,8.5rem)] leading-[0.92] tracking-[-0.045em]">
           <SplitWords>{title}</SplitWords>
         </h2>

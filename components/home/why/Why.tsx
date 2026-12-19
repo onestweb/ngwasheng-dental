@@ -68,7 +68,7 @@ export default function Why() {
 
   return (
     <section ref={ref} id="why" aria-labelledby="why-h" className="bg-surface">
-      <div data-stage className="wrap grid gap-10 py-[clamp(5rem,10vw,8rem)] lg:h-svh lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-20 lg:py-0">
+      <div data-stage className="wrap grid gap-10 py-section lg:h-svh lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-20 lg:py-0">
         {/* Photos, stacked; the active one wipes up over the others */}
         <div className="relative hidden aspect-[4/5] max-h-[78svh] w-full overflow-hidden rounded-[28px] lg:block">
           {REASONS.map((r, i) => (

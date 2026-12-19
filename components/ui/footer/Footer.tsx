@@ -104,7 +104,7 @@ export default function Footer() {
             <a href={SITE.credit.href} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
               {SITE.credit.label}
             </a>
-            <button type="button" onClick={scrollToTop} className="rounded-control bg-white px-4 py-2 font-medium text-foreground hover:bg-white/70">
+            <button type="button" onClick={scrollToTop} className="min-h-11 rounded-control bg-white px-4 py-2 font-medium text-foreground hover:bg-white/70">
               Back to top
             </button>
           </div>

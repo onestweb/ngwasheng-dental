@@ -77,7 +77,7 @@ export default function FirstVisit() {
 
   return (
     <section ref={ref} id="first-visit" aria-labelledby="visit-h" className="bg-header-background text-white">
-      <div data-stage className="wrap relative grid gap-12 py-[clamp(5rem,11vw,8rem)] lg:h-svh lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:py-0">
+      <div data-stage className="wrap relative grid gap-12 py-section lg:h-svh lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:py-0">
         <div>
           <h2 id="visit-h" data-up className="text-[clamp(2.4rem,4.6vw,4.4rem)] tracking-[-0.035em]">
             Your first visit, <span className="text-[#9fcab4]">step by step</span>
