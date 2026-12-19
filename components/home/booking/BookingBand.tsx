@@ -10,7 +10,7 @@
    middle of the page until it fills the whole width (scrubbed to the
    scroll), the teal deepens over it, and the invitation sits on top
    in large white type with the phone number as big as the heading.
-   Buttons for WhatsApp and the contact page.
+   Buttons for WhatsApp and the Mooi Street page.
    Client references: kopp "Footers: Background reveal" and heroes
    "CoMinVi expanding frame".
    ================================================================== */
@@ -26,7 +26,7 @@ type Props = { title?: string; text?: string; photo?: { src: string; alt: string
 export default function BookingBand({
   title = "Bring your questions.",
   text = "Ask it in the chair. Book a check-up and we'll explain everything we find.",
-  photo = { src: "/photos/dentist-loupes.jpg", alt: "A dentist at work with magnifying loupes", pos: "45% 40%" },
+  photo = { src: "/photos/model-crown.jpg", alt: "A dentist at work with magnifying loupes", pos: "45% 40%" },
 }: Props) {
   const ref = useRef<HTMLElement | null>(null);
 
@@ -59,7 +59,7 @@ export default function BookingBand({
               <Button href={whatsappHref("Hi Ngwasheng Dental, I'd like to book an appointment.")} external variant="sage" size="lg">
                 WhatsApp us
               </Button>
-              <Button href="/contact" variant="light" size="lg">
+              <Button href="/mooi-street" variant="light" size="lg">
                 Contact page
               </Button>
             </div>

@@ -27,7 +27,7 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
 const REVIEW = { text: "Explains everything and gives a chance for questions.", source: "Google review" };
 const RATING = { score: "4.1", count: "18 reviews on Google" };
 const GOOGLE = "https://www.google.com/maps/search/?api=1&query=Ngwasheng+Dental+11+Mooi+Street+Welkom";
-const FILL = "/photos/smile-photo.jpg";
+const FILL = "/photos/model-laugh.jpg";
 
 export default function Reviews() {
   const ref = useRef<HTMLElement | null>(null);

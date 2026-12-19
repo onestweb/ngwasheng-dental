@@ -11,7 +11,7 @@
    ring and takes the centre of the circle in turn. A photo of that
    moment sits behind the centre, softly. On phones and under reduced
    motion the steps are a plain list on the same dark ground.
-   Ends with a link to the contact page.
+   Ends with a link to the Mooi Street page.
    Client reference: kopp "How it works: Dial".
 
    Sections in this file:
@@ -32,10 +32,10 @@ const TITLE = "Your first visit, step by step";
 const TEXT = "So you know exactly what will happen before you arrive.";
 const SHORT = ["Book", "Talk", "See", "Decide"];
 const PHOTOS = [
-  { src: "/photos/dentist-patient-light-sm.jpg", pos: "60% 40%" },
-  { src: "/photos/hygienist-explaining-sm.jpg", pos: "40% 40%" },
-  { src: "/photos/braces-closeup-sm.jpg", pos: "50% 40%" },
-  { src: "/photos/two-dentists-scan-sm.jpg", pos: "50% 40%" },
+  { src: "/photos/model-talk-sm.jpg", pos: "60% 40%" },
+  { src: "/photos/model-chat-sm.jpg", pos: "40% 40%" },
+  { src: "/photos/model-crown-sm.jpg", pos: "50% 40%" },
+  { src: "/photos/screen-scan-sm.jpg", pos: "50% 40%" },
 ];
 const DESKTOP = "(min-width: 1024px) and (min-height: 700px)";
 const R = 46; // ring radius in the 100x100 dial
@@ -86,7 +86,7 @@ export default function FirstVisit() {
             {TEXT}
           </p>
           <div data-up className="mt-9">
-            <Button href="/contact" variant="light">
+            <Button href="/mooi-street" variant="light">
               Contact the practice
             </Button>
           </div>

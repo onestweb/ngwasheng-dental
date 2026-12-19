@@ -32,11 +32,11 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
 type Part = { text: string } | { img: string; alt: string; pos?: string };
 const SENTENCE: Part[] = [
   { text: "We talk you through" },
-  { img: "/photos/hygienist-explaining-sm.jpg", alt: "A dental assistant explaining treatment to a patient", pos: "40% 40%" },
+  { img: "/photos/model-chat-sm.jpg", alt: "A dental assistant explaining treatment to a patient", pos: "40% 40%" },
   { text: "every tooth," },
-  { img: "/photos/two-dentists-scan-sm.jpg", alt: "Two dentists looking closely at a patient's teeth", pos: "50% 40%" },
+  { img: "/photos/screen-scan-sm.jpg", alt: "Two dentists looking closely at a patient's teeth", pos: "50% 40%" },
   { text: "every option and every cost," },
-  { img: "/photos/patient-chair-view-sm.jpg", alt: "A patient in the dental chair", pos: "60% 50%" },
+  { img: "/photos/model-talk-2-sm.jpg", alt: "A patient in the dental chair", pos: "60% 50%" },
   { text: "before anything is done." },
 ];
 const COLUMNS = [
@@ -96,7 +96,7 @@ export default function Practice() {
             </p>
           ))}
           <div data-up>
-            <Button href="/treatments">See every treatment explained</Button>
+            <Button href="/explained">See every treatment explained</Button>
           </div>
         </div>
       </div>

@@ -32,7 +32,7 @@ import { SITE } from "@/components/ui/site";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const ROOM = { src: "/photos/surgery-room-team.jpg", alt: "The treatment room with its chair, light and instruments", pos: "40% 50%" };
+const ROOM = { src: "/photos/screen-scan.jpg", alt: "The treatment room with its chair, light and instruments", pos: "40% 50%" };
 const BIO = [
   "Dr Ngwasheng runs a general practice at 11 Mooi Street, looking after patients of every age in Welkom Central.", // CONFIRM
   "Patients come back for the same reason they mention in their reviews: every step is explained, and there is always time for questions.",

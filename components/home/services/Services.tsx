@@ -18,7 +18,7 @@
 
    Only one row is open at a time, so the list never changes height
    and nothing below it jumps. Clicking a closed row scrolls to it;
-   clicking an open one goes to that treatment on the treatments page.
+   clicking an open one goes to that treatment on the Treatments, explained page.
 
    Phones, short screens and reduced motion: every row is open; on
    phones each leaf folds down into place as it comes into view.
@@ -43,12 +43,12 @@ import { TREATMENTS } from "@/lib/content";
 const TITLE = "Care, in plain words";
 const TEXT = "General dentistry for every age. Scroll and each treatment unfolds, the way we explain it in the chair.";
 const SHOW: Record<string, { src: string; alt: string; pos?: string }> = {
-  "check-up": { src: "/photos/face-shield-exam-sm.jpg", alt: "A dentist examining a patient", pos: "50% 30%" },
-  fillings: { src: "/photos/dentist-loupes-sm.jpg", alt: "A dentist filling a tooth with magnifying loupes", pos: "45% 40%" },
-  extractions: { src: "/photos/patient-chair-view-sm.jpg", alt: "A patient in the chair", pos: "60% 50%" },
-  "root-canal": { src: "/photos/microscope-treatment-sm.jpg", alt: "Treatment under a dental microscope", pos: "50% 30%" },
-  dentures: { src: "/photos/hygienist-explaining-sm.jpg", alt: "An older patient during her appointment", pos: "60% 40%" },
-  children: { src: "/photos/smile-photo-sm.jpg", alt: "A smiling patient having photos taken of her teeth", pos: "50% 35%" },
+  "check-up": { src: "/photos/model-brush-sm.jpg", alt: "A dentist examining a patient", pos: "50% 30%" },
+  fillings: { src: "/photos/model-crown-sm.jpg", alt: "A dentist filling a tooth with magnifying loupes", pos: "45% 40%" },
+  extractions: { src: "/photos/model-talk-2-sm.jpg", alt: "A patient in the chair", pos: "60% 50%" },
+  "root-canal": { src: "/photos/screen-teeth-sm.jpg", alt: "Treatment under a dental microscope", pos: "50% 30%" },
+  dentures: { src: "/photos/model-chat-sm.jpg", alt: "An older patient during her appointment", pos: "60% 40%" },
+  children: { src: "/photos/model-laugh-sm.jpg", alt: "A smiling patient having photos taken of her teeth", pos: "50% 35%" },
 };
 const ITEMS = TREATMENTS.filter((t) => SHOW[t.id]);
 const DESKTOP = "(min-width: 1024px) and (min-height: 720px)";
@@ -197,7 +197,7 @@ export default function Services() {
             </div>
           </div>
           <div className="mt-10">
-            <Button href="/treatments" variant="ghost">
+            <Button href="/explained" variant="ghost">
               All treatments
             </Button>
           </div>
@@ -208,7 +208,7 @@ export default function Services() {
           {ITEMS.map((t) => (
             <li key={t.id} data-row className="group">
               <Link
-                href={`/treatments#${t.id}`}
+                href={`/explained#${t.id}`}
                 data-strip
                 className="flex min-h-14 items-center justify-between gap-6 rounded-[14px] px-6 py-3 transition-[background-color,color,padding] duration-500 ease-site hover:pl-8 hover:text-brand group-data-[open]:rounded-b-none group-data-[open]:bg-header-background group-data-[open]:text-white"
               >
@@ -222,7 +222,7 @@ export default function Services() {
                 </div>
                 <div data-leaf="b" className="relative overflow-hidden rounded-b-[14px] bg-surface p-6">
                   <p className="max-w-[58ch] text-[16px] leading-relaxed text-foreground">{t.long}</p>
-                  <Link href={`/treatments#${t.id}`} className="mt-4 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-brand underline-offset-4 hover:underline">
+                  <Link href={`/explained#${t.id}`} className="mt-4 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-brand underline-offset-4 hover:underline">
                     Read about {t.name.replace(" and consultations", "").toLowerCase()} <span aria-hidden="true">→</span>
                   </Link>
                   <span data-shade="b" aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black opacity-0" />

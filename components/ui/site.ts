@@ -67,17 +67,17 @@ export const SITE = {
    ================================================================== */
 
 export const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About the practice", href: "/#practice" },
-  { label: "Treatments", href: "/treatments" },
-  { label: "Contact", href: "/contact" },
+  { label: "Treatments, explained", href: "/explained" },
+  { label: "Ask anything", href: "/ask" },
+  { label: "Mooi Street", href: "/mooi-street" },
 ] as const;
 
 export const FOOTER_LINKS: { label: string; href: string }[] = [
+  { label: "Home", href: "/" },
   ...NAV_LINKS,
-  { label: "Your first visit", href: "/#first-visit" },
-  { label: "Patient reviews", href: "/#reviews" },
-  { label: "Questions", href: "/#faq" },
+  { label: "Words you'll hear", href: "/explained#words" },
+  { label: "Book in three questions", href: "/mooi-street#book" },
+  { label: "Hours and map", href: "/mooi-street#find-us" },
   { label: "Privacy", href: "/privacy" },
 ];
 

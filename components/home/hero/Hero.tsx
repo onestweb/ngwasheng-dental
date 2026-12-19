@@ -39,16 +39,16 @@ const KICKER = "Welkom's dentist who explains everything";
 const HEADING = "Every step, explained.";
 const SUB = "General dentistry at 11 Mooi Street. What we found, your options and their costs, in plain words before anything is done.";
 const PHOTOS = [
-  { src: "hygienist-explaining", alt: "A patient being talked through her treatment", pos: "62% 40%" },
-  { src: "smile-photo", alt: "A dentist photographing a patient's smile", pos: "55% 35%" },
-  { src: "patient-chair-view", alt: "A patient in the dental chair", pos: "60% 50%" },
-  { src: "two-dentists-scan", alt: "Two dentists explaining a scan", pos: "50% 40%" },
-  { src: "dentist-loupes", alt: "A dentist working with magnifying loupes", pos: "45% 40%" },
-  { src: "dentist-patient-light", alt: "A relaxed patient in the chair", pos: "62% 40%" },
-  { src: "face-shield-exam", alt: "A dentist examining a patient", pos: "50% 30%" },
-  { src: "braces-closeup", alt: "A close look at a patient's teeth", pos: "50% 40%" },
-  { src: "microscope-treatment", alt: "Treatment under a dental microscope", pos: "50% 30%" },
-  { src: "surgery-room-team", alt: "The treatment room", pos: "45% 50%" },
+  { src: "model-chat", alt: "A patient being talked through her treatment", pos: "62% 40%" },
+  { src: "model-laugh", alt: "A dentist photographing a patient's smile", pos: "55% 35%" },
+  { src: "model-talk-2", alt: "A patient in the dental chair", pos: "60% 50%" },
+  { src: "screen-scan", alt: "Two dentists explaining a scan", pos: "50% 40%" },
+  { src: "model-crown", alt: "A dentist working with magnifying loupes", pos: "45% 40%" },
+  { src: "model-talk", alt: "A relaxed patient in the chair", pos: "62% 40%" },
+  { src: "model-brush", alt: "A dentist examining a patient", pos: "50% 30%" },
+  { src: "model-crown", alt: "A close look at a patient's teeth", pos: "50% 40%" },
+  { src: "screen-teeth", alt: "Treatment under a dental microscope", pos: "50% 30%" },
+  { src: "screen-scan", alt: "The treatment room", pos: "45% 50%" },
 ];
 const SPEED = 38; // px per second, left to right
 const W = "clamp(118px,12.5vw,200px)"; // one tooth's width
@@ -150,7 +150,7 @@ export default function Hero() {
       </div>
 
       <div data-up className="wrap mt-6 flex flex-wrap justify-center gap-3">
-        <Button href="/contact#book" variant="light" size="lg">
+        <Button href="/mooi-street#book" variant="light" size="lg">
           Request a visit
         </Button>
         <Button href={`tel:${SITE.phone.tel}`} variant="sage" size="lg">

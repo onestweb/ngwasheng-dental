@@ -1,7 +1,7 @@
 /* ==================================================================
    CONTENT (treatments, questions and visit steps)
    ------------------------------------------------------------------
-   Shared by the home page, the treatments page, the contact page and
+   Shared by the home page, the Treatments, explained page, the Mooi Street page and
    the assistant, so a treatment or an answer only changes here.
 
    TO CONFIRM: the practice has not published its treatment list.
@@ -44,10 +44,10 @@ export const VISIT_STEPS = [
 ];
 
 export const HOME_FAQ = [
-  { q: "How do I book an appointment?", a: "Call the practice on " + SITE.phone.display + ", send a request on the contact page, or message us on WhatsApp." },
+  { q: "How do I book an appointment?", a: "Call the practice on " + SITE.phone.display + ", send a request on the Mooi Street page, or message us on WhatsApp." },
   { q: "Where is the practice?", a: `${SITE.addressLine}. ${SITE.landmark}.` },
   { q: "What are your hours?", a: "Monday to Friday 08:00 to 17:00, and Saturday 08:00 to 12:00. Closed on Sundays and public holidays." },
-  { q: "Which treatments do you offer?", a: "Check-ups, cleaning, fillings, extractions, root canals, crowns and bridges, dentures, whitening and children's dentistry. See the treatments page for each one." },
+  { q: "Which treatments do you offer?", a: "Check-ups, cleaning, fillings, extractions, root canals, crowns and bridges, dentures, whitening and children's dentistry. See the Treatments, explained page for each one." },
   { q: "Do I need to book in advance?", a: "Booking is best, so the dentist has time to explain everything. For a sore tooth, call us and we'll see you as soon as we can." },
   { q: "How can I pay?", a: "Cash, card and most medical aids. Ask reception to check your medical aid when you book." },
 ];

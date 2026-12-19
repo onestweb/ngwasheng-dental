@@ -29,10 +29,10 @@ import { gsap, ScrollTrigger, useGsap } from "@/components/ui/motion/motion";
    ================================================================== */
 const TITLE = "Nothing done without a word";
 const REASONS = [
-  { title: "Everything explained", text: "What we found, what it means and what we'd do, in plain words. Patients say it in their reviews.", img: "/photos/hygienist-explaining.jpg", alt: "A patient listening as her treatment is explained", pos: "40% 35%" },
-  { title: "Time for your questions", text: "Appointments leave room to ask. No question is too small, and none gets rushed.", img: "/photos/dentist-patient-light.jpg", alt: "A dentist talking with a patient under the light", pos: "55% 40%" },
-  { title: "The cost before the work", text: "You hear the price of each option before you decide, with medical aid checked.", img: "/photos/two-dentists-scan.jpg", alt: "Two dentists going over a patient's options", pos: "50% 40%" },
-  { title: "Care that keeps going", text: "Regular check-ups and clear home care, so small problems stay small.", img: "/photos/smile-photo.jpg", alt: "A dentist photographing a patient's smile after treatment", pos: "50% 40%" },
+  { title: "Everything explained", text: "What we found, what it means and what we'd do, in plain words. Patients say it in their reviews.", img: "/photos/model-chat.jpg", alt: "A patient listening as her treatment is explained", pos: "40% 35%" },
+  { title: "Time for your questions", text: "Appointments leave room to ask. No question is too small, and none gets rushed.", img: "/photos/model-talk.jpg", alt: "A dentist talking with a patient under the light", pos: "55% 40%" },
+  { title: "The cost before the work", text: "You hear the price of each option before you decide, with medical aid checked.", img: "/photos/screen-scan.jpg", alt: "Two dentists going over a patient's options", pos: "50% 40%" },
+  { title: "Care that keeps going", text: "Regular check-ups and clear home care, so small problems stay small.", img: "/photos/model-laugh.jpg", alt: "A dentist photographing a patient's smile after treatment", pos: "50% 40%" },
 ];
 const DESKTOP = "(min-width: 1024px) and (min-height: 680px)";
 

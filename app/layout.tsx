@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: { default: `${SITE.name} | The Welkom dentist who explains everything`, template: `%s | ${SITE.name}` },
   description: SITE.description,
   robots: SITE.verified ? undefined : { index: false, follow: false },
-  openGraph: { type: "website", locale: "en_ZA", siteName: SITE.name, title: `${SITE.name}: ${SITE.tagline}`, description: SITE.description, images: ["/photos/hygienist-explaining.jpg"] },
+  openGraph: { type: "website", locale: "en_ZA", siteName: SITE.name, title: `${SITE.name}: ${SITE.tagline}`, description: SITE.description, images: ["/photos/model-chat.jpg"] },
 };
 
 export const viewport: Viewport = { themeColor: "#12363a" };
