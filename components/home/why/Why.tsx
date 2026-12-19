@@ -1,19 +1,16 @@
 "use client";
 
 /* ==================================================================
-   03 WHY CHOOSE US
+   07 NOTHING DONE WITHOUT A WORD
    ------------------------------------------------------------------
    <Why />  id="why"
 
-   A spotlight, not a row of cards. On wide screens the section pins
-   for a while: the four reasons sit as large lines on the right and
-   only the one you have scrolled to is in full colour, with its short
-   explanation opening under it; the others stay pale. On the left a
-   tall photo changes with each reason, wiping up from below.
-   On phones and under reduced motion it is a plain list, each reason
-   with its photo, nothing pinned.
-   Client references: kopp "How it works: Spotlight" and
-   "Testimonials: Masked panels".
+   Flip cards (after Framer "Feature Flipper"). Four tall photo cards
+   in a row, each with its promise written on the photo. Tapping the
+   round button (or the card) turns the card over in 3D: on the back,
+   on the practice green, the promise is explained in full. Tap again
+   to turn it back. Cards rise one after another as the section
+   arrives. On phones they form a column of wide cards.
 
    Sections in this file:
      1. CONTENT
@@ -22,7 +19,8 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { gsap, ScrollTrigger, useGsap } from "@/components/ui/motion/motion";
+import BlockReveal from "@/components/fx/BlockReveal";
+import { gsap, useGsap } from "@/components/ui/motion/motion";
 
 /* ==================================================================
    1. CONTENT
@@ -34,80 +32,48 @@ const REASONS = [
   { title: "The cost before the work", text: "You hear the price of each option before you decide, with medical aid checked.", img: "/photos/screen-scan.jpg", alt: "Two dentists going over a patient's options", pos: "50% 40%" },
   { title: "Care that keeps going", text: "Regular check-ups and clear home care, so small problems stay small.", img: "/photos/model-laugh.jpg", alt: "A dentist photographing a patient's smile after treatment", pos: "50% 40%" },
 ];
-const DESKTOP = "(min-width: 1024px) and (min-height: 680px)";
 
 /* ==================================================================
    2. SECTION
    ================================================================== */
 export default function Why() {
   const ref = useRef<HTMLElement | null>(null);
-  const [active, setActive] = useState(0);
-  const [pinned, setPinned] = useState(false);
+  const [flipped, setFlipped] = useState<number[]>([]);
+  const toggle = (i: number) => setFlipped((f) => (f.includes(i) ? f.filter((x) => x !== i) : [...f, i]));
 
   useGsap(ref, (root) => {
-    const mm = gsap.matchMedia();
-    mm.add(DESKTOP, () => {
-      setPinned(true);
-      const st = ScrollTrigger.create({
-        trigger: root.querySelector("[data-stage]"),
-        start: "top top",
-        end: () => `+=${innerHeight * (REASONS.length - 0.4)}`,
-        pin: true,
-        scrub: true,
-        onUpdate: (s) => setActive(Math.min(REASONS.length - 1, Math.floor(s.progress * REASONS.length))),
-      });
-      return () => {
-        st.kill();
-        setPinned(false);
-        setActive(0);
-      };
-    });
-    gsap.from(root.querySelectorAll("[data-up]"), { autoAlpha: 0, y: 30, stagger: 0.08, duration: 1, ease: "power3.out", scrollTrigger: { trigger: root, start: "top 75%", once: true } });
-    return () => mm.revert();
+    gsap.from(root.querySelectorAll("[data-flip]"), { y: 80, rotateY: -25, autoAlpha: 0, duration: 1.2, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: root.querySelector("[data-cards]"), start: "top 80%", once: true } });
   });
 
   return (
-    <section ref={ref} id="why" aria-labelledby="why-h" className="bg-surface">
-      <div data-stage className="wrap grid gap-10 py-section lg:h-svh lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-20 lg:py-0">
-        {/* Photos, stacked; the active one wipes up over the others */}
-        <div className="relative hidden aspect-[4/5] max-h-[78svh] w-full overflow-hidden rounded-[28px] lg:block">
-          {REASONS.map((r, i) => (
-            <div
-              key={r.img}
-              className="absolute inset-0 transition-[clip-path,transform] duration-[1100ms] ease-[cubic-bezier(.7,0,.2,1)]"
-              style={{ clipPath: i <= active ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)", transform: i === active ? "scale(1)" : "scale(1.08)", zIndex: i }}
-            >
-              <Image src={r.img} alt={i === active ? r.alt : ""} fill sizes="45vw" className="object-cover" style={{ objectPosition: r.pos }} />
-            </div>
-          ))}
-          <p className="absolute bottom-5 left-5 z-10 rounded-full bg-white/90 px-4 py-2 text-[14px] font-semibold text-brand tnum">
-            {active + 1} of {REASONS.length}
-          </p>
-        </div>
-
-        <div>
-          <h2 id="why-h" data-up className="text-[clamp(1.3rem,1.8vw,1.6rem)] font-semibold text-brand">
-            {TITLE}
-          </h2>
-          <ul className="mt-6 grid gap-[clamp(1.4rem,3vh,2.4rem)] lg:mt-10">
-            {REASONS.map((r, i) => {
-              const on = !pinned || i === active;
-              return (
-                <li data-up key={r.title}>
-                  <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-[22px] lg:hidden">
-                    <Image src={r.img} alt={r.alt} fill sizes="100vw" className="object-cover" style={{ objectPosition: r.pos }} />
-                  </div>
-                  <h3 className={`text-[clamp(2rem,4.4vw,4.1rem)] leading-[1] tracking-[-0.035em] transition-[opacity,transform,color] duration-700 ease-site ${on ? "opacity-100" : "opacity-[0.18]"} ${pinned && i === active ? "translate-x-3 text-brand" : ""}`}>
-                    {r.title}
-                  </h3>
-                  <div className={`grid transition-[grid-template-rows,opacity] duration-700 ease-site ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                    <p className="overflow-hidden pt-3 text-[18px] leading-[1.55] lg:max-w-md lg:translate-x-3">{r.text}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+    <section ref={ref} id="why" aria-labelledby="why-h" className="bg-surface py-section">
+      <div className="wrap">
+        <h2 id="why-h" className="max-w-[16ch] text-[clamp(2.4rem,4.6vw,4.4rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
+          <BlockReveal>{TITLE}</BlockReveal>
+        </h2>
+        <ul data-cards className="mt-12 grid gap-4 [perspective:1600px] sm:grid-cols-2 lg:grid-cols-4">
+          {REASONS.map((r, i) => {
+            const back = flipped.includes(i);
+            return (
+              <li key={r.title} data-flip className="h-[26rem] sm:h-[30rem]">
+                <button type="button" onClick={() => toggle(i)} aria-pressed={back} aria-label={`${r.title}. ${back ? "Turn back" : "Read more"}`} className="relative block size-full text-left transition-transform duration-[900ms] ease-site [transform-style:preserve-3d] motion-reduce:transition-none" style={{ transform: back ? "rotateY(180deg)" : "none" }}>
+                  <span className="absolute inset-0 overflow-hidden rounded-card [backface-visibility:hidden]">
+                    <Image src={r.img} alt={r.alt} fill sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover" style={{ objectPosition: r.pos }} />
+                    <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-[rgba(18,35,42,.6)] p-6 text-white">
+                      <span className="text-[clamp(1.4rem,2vw,1.7rem)] font-semibold leading-[1.1] tracking-[-0.02em]">{r.title}</span>
+                      <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-[24px] leading-none text-brand">+</span>
+                    </span>
+                  </span>
+                  <span className="absolute inset-0 flex flex-col justify-between rounded-card bg-brand p-7 text-white [backface-visibility:hidden] [transform:rotateY(180deg)]">
+                    <span className="text-[clamp(1.6rem,2.4vw,2rem)] font-semibold leading-[1.1] tracking-[-0.02em]">{r.title}</span>
+                    <span className="text-[19px] leading-[1.55] text-white/90">{r.text}</span>
+                    <span aria-hidden className="grid size-11 place-items-center self-end rounded-full bg-white text-[24px] leading-none text-brand">×</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

@@ -13,6 +13,7 @@
    questions people ask most.
    ================================================================== */
 
+import ToothPet from "@/components/fx/ToothPet";
 import { useMemo, useState } from "react";
 import Button from "@/components/buttons/Button";
 import { whatsappHref } from "@/components/ui/site";
@@ -45,9 +46,12 @@ export default function AskBox() {
   return (
     <section id="ask-box" aria-labelledby="ask-h" className="py-section">
       <div className="wrap max-w-4xl">
-        <h2 id="ask-h" className="text-[clamp(2.2rem,4.4vw,3.8rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
-          What would you like to know?
-        </h2>
+        <div className="flex items-end justify-between gap-6">
+          <h2 id="ask-h" className="text-[clamp(2.2rem,4.4vw,3.8rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
+            What would you like to know?
+          </h2>
+          <ToothPet listening={q.trim().length > 0} className="w-[clamp(4.5rem,9vw,7rem)] shrink-0 cursor-pointer" />
+        </div>
         <label className="mt-10 block">
           <span className="sr-only">Type your question</span>
           <textarea value={q} onChange={(e) => setQ(e.target.value)} rows={2} placeholder="Type your question, in your own words…" className="w-full resize-none rounded-[24px] bg-surface px-6 py-5 text-[clamp(1.25rem,2.2vw,1.7rem)] font-medium leading-[1.4] outline-none ring-2 ring-transparent transition focus:ring-brand" />

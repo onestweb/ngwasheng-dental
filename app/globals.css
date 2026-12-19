@@ -97,3 +97,6 @@
 
 /* answers and panels that swap in place: a short rise, nothing more */
 @keyframes ask-in { from { opacity: 0; transform: translateY(14px); } }
+
+@keyframes pet-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes pet-hop { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-22px) scale(1.04, .96); } 100% { transform: translateY(0) scale(1); } }
