@@ -21,14 +21,14 @@ import Reveal from "@/components/ui/reveal/Reveal";
 const WORDS: Record<string, string> = {
   plaque: "The soft, sticky film of bacteria that builds up on teeth every day. Brushing removes it.",
   tartar: "Plaque that has hardened. Brushing can't shift it; a scale and polish can.",
-  enamel: "The hard outer layer of the tooth. It doesn't grow back, so we protect it.",
-  cavity: "A hole where decay has eaten through the enamel. Small ones are filled.",
-  nerve: "The soft living centre of the tooth. When it's infected, it hurts, and a root canal can save the tooth.",
-  crown: "A cap made to fit over a weak or broken tooth, so it can keep working.",
+  enamel: "The hard outer layer of the tooth. It doesn't grow back.",
+  cavity: "A hole where decay has eaten through the enamel. A small one may be repaired with a filling.",
+  nerve: "The soft living centre of the tooth. When it is infected, the dentist may discuss a root canal treatment.",
+  crown: "A cap made to fit over a weak or broken tooth, to cover and support it.",
   "X-ray": "A picture of what's between and under the teeth, where the eye can't see.",
 };
 const TEXT: (string | { w: keyof typeof WORDS })[] = [
-  "We'll look for ",
+  "The dentist may look for ",
   { w: "plaque" },
   " and ",
   { w: "tartar" },
@@ -40,7 +40,7 @@ const TEXT: (string | { w: keyof typeof WORDS })[] = [
   { w: "X-ray" },
   " if something needs a closer look. If decay has reached the ",
   { w: "nerve" },
-  ", we'll talk about saving the tooth, and maybe a ",
+  ", you may talk about a root canal treatment, and perhaps a ",
   { w: "crown" },
   " to protect it.",
 ];

@@ -31,8 +31,8 @@ import { VISIT_STEPS } from "@/lib/content";
    1. CONTENT
    ================================================================== */
 const TITLE = "Your first visit, step by step";
-const TEXT = "So you know exactly what will happen before you arrive.";
-const SHORT = ["Book", "Talk", "See", "Decide"];
+const TEXT = "Four steps, from your first question to a decision.";
+const SHORT = ["Talk", "Look", "Explain", "Decide"];
 const PHOTOS = [
   { src: "/photos/model-talk-sm.jpg", pos: "60% 40%" },
   { src: "/photos/model-chat-sm.jpg", pos: "40% 40%" },
@@ -95,8 +95,8 @@ export default function FirstVisit() {
             {TEXT}
           </p>
           <div data-up className={pinned ? "mt-5 sm:mt-9" : "mt-9"}>
-            <Button href="/mooi-street" variant="light">
-              Contact the practice
+            <Button href="/#book" variant="light">
+              Book Appointment
             </Button>
           </div>
           <span className="sr-only">{TITLE}</span>

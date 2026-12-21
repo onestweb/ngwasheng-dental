@@ -39,21 +39,23 @@ import Button from "@/components/buttons/Button";
 import { NTOOTH } from "@/components/ui/brand/Logo";
 import { getLenis, gsap, ScrollTrigger, useGsap } from "@/components/ui/motion/motion";
 import SectionHeading from "@/components/ui/sectionheading/SectionHeading";
-import { TREATMENTS } from "@/lib/content";
+import { TREATMENTS, type Group } from "@/lib/content";
 
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "Care, in plain words";
-const TEXT = "General dentistry for every age. Scroll and each treatment unfolds, the way we explain it in the chair.";
+const TITLE = "Treatments, in plain words";
+const TEXT = "Scroll, and each treatment unfolds with a short explanation.";
 const SHOW: Record<string, { src: string; alt: string; pos?: string }> = {
   "check-up": { src: "/photos/model-brush-sm.jpg", alt: "A dentist examining a patient", pos: "50% 30%" },
   fillings: { src: "/photos/model-crown-sm.jpg", alt: "A dentist filling a tooth with magnifying loupes", pos: "45% 40%" },
   extractions: { src: "/photos/model-talk-2-sm.jpg", alt: "A patient in the chair", pos: "60% 50%" },
   "root-canal": { src: "/photos/screen-teeth-sm.jpg", alt: "Treatment under a dental microscope", pos: "50% 30%" },
-  dentures: { src: "/photos/model-chat-sm.jpg", alt: "An older patient during her appointment", pos: "60% 40%" },
-  children: { src: "/photos/model-laugh-sm.jpg", alt: "A smiling patient having photos taken of her teeth", pos: "50% 35%" },
+  dentures: { src: "/photos/model-chat-sm.jpg", alt: "An older patient during an appointment", pos: "60% 40%" },
+  children: { src: "/photos/model-laugh-sm.jpg", alt: "A smiling patient having photos taken of their teeth", pos: "50% 35%" },
 };
+// What each treatment is for, in a word or two
+const KIND: Record<Group, string> = { prevention: "Prevention", repair: "Repair", pain: "Tooth pain", replace: "Missing teeth", appearance: "Appearance", children: "Children" };
 const ITEMS = TREATMENTS.filter((t) => SHOW[t.id]);
 const DESKTOP = "(min-width: 1024px) and (min-height: 720px)";
 const TALL = "(min-height: 560px)"; // phones and tablets held upright
@@ -217,7 +219,7 @@ export default function Services() {
             </div>
           </div>
           <div className="mt-10">
-            <Button href="/explained" variant="ghost">
+            <Button href="/treatments" variant="ghost">
               All treatments
             </Button>
           </div>
@@ -228,12 +230,12 @@ export default function Services() {
           {ITEMS.map((t) => (
             <li key={t.id} data-row className="group">
               <Link
-                href={`/explained#${t.id}`}
+                href={`/treatments#${t.id}`}
                 data-strip
                 className="flex min-h-12 items-center justify-between gap-4 rounded-[14px] px-5 py-2 sm:min-h-14 sm:gap-6 sm:px-6 sm:py-3 transition-[background-color,color,padding] duration-500 ease-site hover:pl-8 hover:text-brand group-data-[open]:rounded-b-none group-data-[open]:bg-header-background group-data-[open]:text-white"
               >
                 <span className="f-head text-[clamp(1.3rem,2.4vw,2.2rem)] font-semibold leading-tight tracking-[-0.02em]">{t.name.replace(" and consultations", "")}</span>
-                <span className="shrink-0 text-[15px] font-medium text-brand transition-colors duration-500 group-data-[open]:text-[#9fcab4]">{t.time}</span>
+                <span className="shrink-0 text-[15px] font-medium text-brand transition-colors duration-500 group-data-[open]:text-[#9fcab4]">{KIND[t.group]}</span>
               </Link>
               <div data-panel className="[transform-style:preserve-3d]">
                 <div data-leaf="a" className="relative overflow-hidden bg-header-background px-5 pb-4 pt-1 text-white sm:px-6 sm:pb-6 sm:pt-2">
@@ -242,7 +244,7 @@ export default function Services() {
                 </div>
                 <div data-leaf="b" className="relative overflow-hidden rounded-b-[14px] bg-surface px-5 py-4 sm:p-6">
                   <p className="max-w-[58ch] text-[15px] leading-normal text-foreground sm:text-[16px] sm:leading-relaxed">{t.long}</p>
-                  <Link href={`/explained#${t.id}`} className="mt-2 inline-flex min-h-11 items-center gap-2 sm:mt-4 text-[15px] font-semibold text-brand underline-offset-4 hover:underline">
+                  <Link href={`/treatments#${t.id}`} className="mt-2 inline-flex min-h-11 items-center gap-2 sm:mt-4 text-[15px] font-semibold text-brand underline-offset-4 hover:underline">
                     Read about {t.name.replace(" and consultations", "").toLowerCase()} <span aria-hidden="true">→</span>
                   </Link>
                   <span data-shade="b" aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black opacity-0" />

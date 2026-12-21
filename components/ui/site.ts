@@ -23,9 +23,8 @@
 export const SITE = {
   name: "Ngwasheng Dental",
   short: "Ngwasheng",
-  tagline: "Welkom's dentist who explains everything.",
-  description:
-    "Ngwasheng Dental, 11 Mooi Street, Welkom. General dentistry explained in plain words: check-ups, fillings, extractions, root canals, dentures and more. Call 057 352 1686.",
+  tagline: "Dental care, explained in plain words.",
+  description: "Ngwasheng Dental, 11 Mooi Street, Welkom. Ask questions, understand what was found and go through your options in plain words. Call 057 352 1686.",
   url: "https://ngwasheng.onestweb.co.za", // CONFIRM the final domain
   verified: false, // demo: keeps search engines out until the practice approves
 
@@ -37,7 +36,7 @@ export const SITE = {
   addressLine: "11 Mooi Street, Welkom Central",
   maps: "https://www.google.com/maps/search/?api=1&query=11+Mooi+Street,+Welkom",
   mapEmbed: "https://www.google.com/maps?q=11+Mooi+Street,+Welkom&output=embed",
-  landmark: "On Mooi Street in Welkom Central, a short walk from the town centre", // CONFIRM
+  landmark: "On Mooi Street in Welkom Central", // CONFIRM
 
   phone: { display: "057 352 1686", tel: "+27573521686" }, // CONFIRM: listed on AfricanAdvice, missing on Google
   email: "hello@ngwashengdental.co.za", // CONFIRM: demo address
@@ -52,11 +51,11 @@ export const SITE = {
     { days: "Sat", open: "08:00", close: "12:00" },
     { days: "Sun", closed: true },
   ] as { days: string; open?: string; close?: string; closed?: boolean }[],
-  holidays: "Closed on public holidays. For emergencies, call and follow the message.", // CONFIRM
+  holidays: "Please call to check public holiday hours.", // CONFIRM
 
   dentist: {
     name: "Dr Ngwasheng", // CONFIRM full name
-    title: "Dentist, BDS", // CONFIRM qualification
+    title: "Dentist", // CONFIRM: add the exact qualification and HPCSA registration
   },
 
   credit: { label: "Website by onestweb", href: "https://onestweb.co.za" },
@@ -67,17 +66,20 @@ export const SITE = {
    ================================================================== */
 
 export const NAV_LINKS = [
-  { label: "Treatments, explained", href: "/explained" },
-  { label: "Ask anything", href: "/ask" },
-  { label: "Mooi Street", href: "/mooi-street" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Treatments", href: "/treatments" },
 ] as const;
 
+/** The one main action, in the navbar, the phone menu and the pages. */
+export const CTA = { label: "Book Appointment", href: "/#book" } as const;
+
 export const FOOTER_LINKS: { label: string; href: string }[] = [
-  { label: "Home", href: "/" },
   ...NAV_LINKS,
-  { label: "Words you'll hear", href: "/explained#words" },
-  { label: "Book in three questions", href: "/mooi-street#book" },
-  { label: "Hours and map", href: "/mooi-street#find-us" },
+  { label: "Words you'll hear", href: "/treatments#words" },
+  { label: "Ask a question", href: "/#ask" },
+  { label: "Hours and map", href: "/#find-us" },
+  CTA,
   { label: "Privacy", href: "/privacy" },
 ];
 

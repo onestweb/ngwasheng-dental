@@ -32,12 +32,12 @@ import { SITE } from "@/components/ui/site";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const ROOM = { src: "/photos/screen-scan.jpg", alt: "The treatment room with its chair, light and instruments", pos: "40% 50%" };
+const ROOM = { src: "/photos/screen-scan.jpg", alt: "Two dentists looking at a scan on a screen", pos: "40% 50%" };
 const BIO = [
-  "Dr Ngwasheng runs a general practice at 11 Mooi Street, looking after patients of every age in Welkom Central.", // CONFIRM
-  "Patients come back for the same reason they mention in their reviews: every step is explained, and there is always time for questions.",
+  "Dr Ngwasheng sees patients at 11 Mooi Street in Welkom Central.",
+  "A visit is a conversation: you say what worries you, the dentist examines you, and you go through the findings and options together.",
 ];
-const FOCUS = "General dentistry, extractions and fillings, dentures, and children's check-ups."; // CONFIRM
+const FOCUS = "General dentistry. Qualifications and HPCSA registration will be added here from the practice's own records.";
 
 /* ==================================================================
    2. SECTION
@@ -84,7 +84,7 @@ export default function Dentist() {
             </p>
           ))}
           <p data-up className="mt-8 max-w-xl text-[18px] leading-[1.55] text-muted">
-            <span className="font-semibold text-foreground">Areas of practice: </span>
+            <span className="font-semibold text-foreground">Practice: </span>
             {FOCUS}
           </p>
         </div>

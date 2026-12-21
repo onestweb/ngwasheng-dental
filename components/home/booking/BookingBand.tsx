@@ -19,13 +19,13 @@ import Image from "next/image";
 import { useRef } from "react";
 import Button from "@/components/buttons/Button";
 import { gsap, revealWords, SplitWords, useGsap } from "@/components/ui/motion/motion";
-import { SITE, whatsappHref } from "@/components/ui/site";
+import { CTA, SITE, whatsappHref } from "@/components/ui/site";
 
 type Props = { title?: string; text?: string; photo?: { src: string; alt: string; pos?: string } };
 
 export default function BookingBand({
   title = "Bring your questions.",
-  text = "Ask it in the chair. Book a check-up and we'll explain everything we find.",
+  text = "Request a visit and tell us what you would like explained. The practice will confirm your time.",
   photo = { src: "/photos/model-crown.jpg", alt: "A dentist at work with magnifying loupes", pos: "45% 40%" },
 }: Props) {
   const ref = useRef<HTMLElement | null>(null);
@@ -56,11 +56,11 @@ export default function BookingBand({
               {text}
             </p>
             <div data-up className="mt-7 flex flex-wrap gap-3">
-              <Button href={whatsappHref("Hi Ngwasheng Dental, I'd like to book an appointment.")} external variant="sage" size="lg">
-                WhatsApp us
+              <Button href={CTA.href} variant="sage" size="lg">
+                {CTA.label}
               </Button>
-              <Button href="/mooi-street" variant="light" size="lg">
-                Contact page
+              <Button href={whatsappHref("Hi Ngwasheng Dental, I have a question.")} external variant="light" size="lg">
+                Ask on WhatsApp
               </Button>
             </div>
           </div>

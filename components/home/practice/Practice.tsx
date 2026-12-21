@@ -31,17 +31,17 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
    ================================================================== */
 type Part = { text: string } | { img: string; alt: string; pos?: string };
 const SENTENCE: Part[] = [
-  { text: "We talk you through" },
+  { text: "Ask us about" },
   { img: "/photos/model-chat-sm.jpg", alt: "A dental assistant explaining treatment to a patient", pos: "40% 40%" },
-  { text: "every tooth," },
+  { text: "what we found," },
   { img: "/photos/screen-scan-sm.jpg", alt: "Two dentists looking closely at a patient's teeth", pos: "50% 40%" },
-  { text: "every option and every cost," },
+  { text: "your options and the cost," },
   { img: "/photos/model-talk-2-sm.jpg", alt: "A patient in the dental chair", pos: "60% 50%" },
-  { text: "before anything is done." },
+  { text: "before you decide." },
 ];
 const COLUMNS = [
-  "Every visit starts with a conversation and ends with a plan you understand. The dentist shows you what was found, explains each option and its cost, and answers every question before treatment starts.",
-  "Families, pensioners, students and people working in town come to 11 Mooi Street in Welkom Central for check-ups, fillings, extractions, root canals, dentures and care for children.",
+  "A visit starts with your concerns and an examination. The dentist explains what was found in plain words, and you can ask to see it on the X-ray or in the mirror.",
+  "Ngwasheng Dental is a general dental practice at 11 Mooi Street in Welkom Central. If you are not sure what you need, ask for an assessment and start there.",
 ];
 
 /* ==================================================================
@@ -65,14 +65,14 @@ export default function Practice() {
     <section ref={ref} id="practice" aria-labelledby="practice-h" className="py-section">
       <div className="wrap">
         <h2 id="practice-h" data-line className="text-[clamp(2.1rem,5.4vw,5rem)] font-semibold leading-[1.12] tracking-[-0.03em] [text-wrap:pretty]">
-          <span className="sr-only">We talk you through every tooth, every option and every cost, before anything is done.</span>
+          <span className="sr-only">Ask us about what we found, your options and the cost, before you decide.</span>
           <span aria-hidden="true">
             {SENTENCE.map((p, i) =>
               "text" in p ? (
                 <Fragment key={i}>
                   {p.text.split(" ").map((w, j) => (
                     <Fragment key={j}>
-                      <span data-fill className={/every|cost|done/.test(w) && i > 0 ? "text-brand" : ""}>
+                      <span data-fill className={/found|options|cost|decide/.test(w) && i > 0 ? "text-brand" : ""}>
                         {w}
                       </span>{" "}
                     </Fragment>
@@ -96,7 +96,7 @@ export default function Practice() {
             </p>
           ))}
           <div data-up>
-            <Button href="/explained">See every treatment explained</Button>
+            <Button href="/treatments">See the treatments explained</Button>
           </div>
         </div>
       </div>
