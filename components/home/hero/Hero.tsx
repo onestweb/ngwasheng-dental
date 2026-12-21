@@ -35,11 +35,11 @@ import { SITE } from "@/components/ui/site";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const KICKER = "Welkom's dentist who explains everything";
-const HEADING = "Every step, explained.";
-const SUB = "General dentistry at 11 Mooi Street. What we found, your options and their costs, in plain words before anything is done.";
+const KICKER = "A dental practice at 11 Mooi Street, Welkom";
+const HEADING = "Your options, explained.";
+const SUB = "Bring your questions. After the examination you hear what was found and what your choices are, in plain words.";
 const PHOTOS = [
-  { src: "model-chat", alt: "A patient being talked through her treatment", pos: "62% 40%" },
+  { src: "model-chat", alt: "A patient being talked through their treatment", pos: "62% 40%" },
   { src: "model-laugh", alt: "A dentist photographing a patient's smile", pos: "55% 35%" },
   { src: "model-talk-2", alt: "A patient in the dental chair", pos: "60% 50%" },
   { src: "screen-scan", alt: "Two dentists explaining a scan", pos: "50% 40%" },
@@ -48,7 +48,7 @@ const PHOTOS = [
   { src: "model-brush", alt: "A dentist examining a patient", pos: "50% 30%" },
   { src: "model-crown", alt: "A close look at a patient's teeth", pos: "50% 40%" },
   { src: "screen-teeth", alt: "Treatment under a dental microscope", pos: "50% 30%" },
-  { src: "screen-scan", alt: "The treatment room", pos: "45% 50%" },
+  { src: "screen-scan", alt: "A dental treatment room", pos: "45% 50%" },
 ];
 const SPEED = 38; // px per second, left to right
 const W = "clamp(118px,12.5vw,200px)"; // one tooth's width
@@ -150,8 +150,8 @@ export default function Hero() {
       </div>
 
       <div data-up className="wrap mt-6 flex flex-wrap justify-center gap-3">
-        <Button href="/mooi-street#book" variant="light" size="lg">
-          Request a visit
+        <Button href="/#book" variant="light" size="lg">
+          Book an Appointment
         </Button>
         <Button href={`tel:${SITE.phone.tel}`} variant="sage" size="lg">
           Call {SITE.phone.display}

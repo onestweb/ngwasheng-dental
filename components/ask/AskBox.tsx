@@ -1,9 +1,9 @@
 "use client";
 
 /* ==================================================================
-   ASK ANYTHING (ask page)
+   ASK ANYTHING (Home page)
    ------------------------------------------------------------------
-   <AskBox />  id="ask-box"
+   <AskBox />  id="ask"
 
    A single large question box. As the visitor types, the answers the
    practice has already written (about booking, treatment, costs and
@@ -17,14 +17,14 @@ import ToothPet from "@/components/fx/ToothPet";
 import { useMemo, useState } from "react";
 import Button from "@/components/buttons/Button";
 import { whatsappHref } from "@/components/ui/site";
-import { CONTACT_FAQ, HOME_FAQ, TREATMENT_FAQ } from "@/lib/content";
+import { HOME_FAQ, TREATMENT_FAQ } from "@/lib/content";
 
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const ALL = [...HOME_FAQ, ...TREATMENT_FAQ, ...CONTACT_FAQ].filter((x, i, a) => a.findIndex((y) => y.q === x.q) === i);
+const ALL = [...HOME_FAQ, ...TREATMENT_FAQ].filter((x, i, a) => a.findIndex((y) => y.q === x.q) === i);
 const STOP = new Set("a an the i is it to do does can of for in on my me you your we our and or how what when where will be are with".split(" "));
-const SUGGEST = ["Does it hurt?", "How much does it cost?", "Do you take medical aid?", "Can I come on Saturday?"];
+const SUGGEST = ["Will it hurt?", "What will it cost?", "Can I use medical aid?", "Are you open on Saturday?"];
 
 /* ==================================================================
    2. SECTION
@@ -33,7 +33,7 @@ export default function AskBox() {
   const [q, setQ] = useState("");
   const words = q.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP.has(w));
   const hits = useMemo(() => {
-    if (!words.length) return ALL.slice(0, 4);
+    if (!words.length) return HOME_FAQ;
     return ALL.map((x) => {
       const hay = `${x.q} ${x.a}`.toLowerCase();
       return { ...x, score: words.reduce((s, w) => s + (hay.includes(w) ? (x.q.toLowerCase().includes(w) ? 2 : 1) : 0), 0) };
@@ -44,7 +44,7 @@ export default function AskBox() {
   }, [words.join(" ")]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <section id="ask-box" aria-labelledby="ask-h" className="py-section">
+    <section id="ask" aria-labelledby="ask-h" className="py-section">
       <div className="wrap max-w-4xl">
         <div className="flex items-end justify-between gap-6">
           <h2 id="ask-h" className="text-[clamp(2.2rem,4.4vw,3.8rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
@@ -77,7 +77,7 @@ export default function AskBox() {
             ))}
           </ul>
           <div className="mt-8 grid gap-4 rounded-[28px] bg-header-background p-7 text-white sm:grid-cols-[1fr_auto] sm:items-center sm:p-9">
-            <p className="text-[18px]">{q.trim() ? <>Send &ldquo;{q.trim().slice(0, 80)}{q.trim().length > 80 ? "…" : ""}&rdquo; to Dr Ngwasheng and get a real answer.</> : "Or just ask the dentist directly."}</p>
+            <p className="text-[18px]">{q.trim() ? <>Send &ldquo;{q.trim().slice(0, 80)}{q.trim().length > 80 ? "…" : ""}&rdquo; to the practice.</> : "Or ask the practice directly."}</p>
             <Button href={whatsappHref(q.trim() ? `Hi Dr Ngwasheng, I have a question: ${q.trim()}` : undefined)} external variant="sage">
               Ask on WhatsApp
             </Button>

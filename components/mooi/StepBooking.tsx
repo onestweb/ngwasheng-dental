@@ -25,7 +25,7 @@ import { openWhatsApp } from "@/lib/wa";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const REASONS = ["A check-up", "Something hurts", "A broken tooth", "A clean", "Dentures", "Not sure yet"];
+const REASONS = ["A check-up", "Something hurts", "A broken tooth", "Missing teeth", "A clean", "Not sure, assessment please"];
 const WHEN = ["Morning", "Afternoon", "Any time"];
 const STEPS = ["What it's for", "When suits you", "Who you are"];
 
@@ -63,7 +63,7 @@ export default function StepBooking() {
     if (v("phone").replace(/\D/g, "").length < 9) return setErr("Please add a number we can reach you on.");
     if (!f.get("consent")) return setErr("Please tick the box so we may use your details to reply.");
     setErr("");
-    openWhatsApp([`Hi Ngwasheng Dental, I'd like to book: ${reason.toLowerCase()}.`, explain.trim() && `Please explain: ${explain.trim()}`, `When: ${day || "Any day"}, ${when.toLowerCase()}`, `Name: ${v("name")}`, `Number: ${v("phone")}`]);
+    openWhatsApp([`Hi Ngwasheng Dental, I'd like to request an appointment: ${reason.toLowerCase()}.`, explain.trim() && `Please explain: ${explain.trim()}`, `When: ${day || "Any day"}, ${when.toLowerCase()}`, `Name: ${v("name")}`, `Number: ${v("phone")}`]);
     setSent(true);
   };
 
@@ -86,7 +86,7 @@ export default function StepBooking() {
           </svg>
           <div>
             <h2 id="step-h" className="text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
-              Book in three questions
+              Request a visit in three questions
             </h2>
             <ol className="mt-6 grid gap-2 text-[16px]">
               {STEPS.map((s, i) => (
@@ -103,7 +103,7 @@ export default function StepBooking() {
         {sent ? (
           <div className="rounded-[28px] bg-white/8 p-8 sm:p-12" role="status">
             <p className="text-[clamp(1.6rem,2.8vw,2.3rem)] font-semibold">WhatsApp is opening with your request.</p>
-            <p className="mt-4 text-[18px] text-white/85">Tap send, and the practice will reply with a time. If WhatsApp didn&rsquo;t open, call {SITE.phone.display}.</p>
+            <p className="mt-4 text-[18px] text-white/85">Tap send, and the practice will reply to confirm a time. If WhatsApp didn&rsquo;t open, call {SITE.phone.display}.</p>
             <button type="button" onClick={() => { setSent(false); setStep(0); }} className="mt-8 min-h-11 font-semibold text-[var(--on-dark)] underline underline-offset-4">
               Start again
             </button>
@@ -124,7 +124,7 @@ export default function StepBooking() {
                     </div>
                   </fieldset>
                   <label className="grid gap-3 text-[17px] font-medium">
-                    Anything you&rsquo;d like explained when you come in? <span className="text-[15px] font-normal text-white/65">Optional. It goes to the dentist with your booking.</span>
+                    Anything you&rsquo;d like explained when you come in? <span className="text-[15px] font-normal text-white/65">Optional. It goes to the practice with your request.</span>
                     <textarea value={explain} onChange={(e) => setExplain(e.target.value)} rows={3} className="rounded-[20px] bg-white px-5 py-4 text-[16px] text-foreground outline-none focus:ring-2 focus:ring-accent" />
                   </label>
                 </>
