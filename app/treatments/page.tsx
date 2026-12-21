@@ -8,6 +8,7 @@ import Jargon from "@/components/explained/Jargon";
 import BookingBand from "@/components/home/booking/BookingBand";
 import ToothHero from "@/components/inner/ToothHero";
 import { TREATMENT_FAQ } from "@/lib/content";
+import BeforeAfter from "@/components/samples/BeforeAfter";
 
 export const metadata: Metadata = {
   title: "Treatments",
@@ -23,6 +24,7 @@ export default function TreatmentsPage() {
         photo={{ src: "/photos/model-crown-sm.jpg", alt: "A dentist working with magnifying loupes" }}
       />
       <Explainer />
+      <BeforeAfter start={2} />
       <Jargon />
       <AskedInTheChair id="treatment-questions" title="Good questions to ask" items={TREATMENT_FAQ} />
       <BookingBand />

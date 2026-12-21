@@ -13,6 +13,8 @@ import Services from "@/components/home/services/Services";
 import Why from "@/components/home/why/Why";
 import StepBooking from "@/components/mooi/StepBooking";
 import StreetSign from "@/components/mooi/StreetSign";
+import BeforeAfter from "@/components/samples/BeforeAfter";
+import Reviews from "@/components/samples/Reviews";
 
 export default function Home() {
   return (
@@ -21,8 +23,10 @@ export default function Home() {
       <AskFirst />
       <Practice />
       <Services />
+      <BeforeAfter />
       <Why />
       <FirstVisit />
+      <Reviews />
       <StepBooking />
       <StreetSign />
       <AskBox />
